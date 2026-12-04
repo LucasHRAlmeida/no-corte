@@ -248,7 +248,7 @@
   const fDur = s => s < 60 ? s + ' s' : s < 3600 ? Math.round(s/60) + ' min' : s < 86400 ? (s/3600).toFixed(1).replace('.', ',') + ' h' : (s/86400).toFixed(1).replace('.', ',') + ' d';
   const utc = iso => iso.replace('T', ' ').replace('Z', ' UTC');
   const dia = iso => new Date(iso).toLocaleDateString('sv-SE', BRT);
-  const link = e => `https://x.com/${e.who}/status/${e.id}`;
+  const link = e => (/^\d{1,25}$/.test(String(e.id)) && (e.who === 'lucashrall' || e.who === 'grok')) ? `https://x.com/${e.who}/status/${e.id}` : '#';
 
   // tema
   const raiz = document.documentElement;
@@ -278,8 +278,7 @@
   }
 
   function carregar() {
-    const fonte = new URLSearchParams(location.search).get('dados') || 'dados.json';
-    fetch(fonte, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(montar).catch(falhou);
+    fetch('dados.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(montar).catch(falhou);
   }
   $('#lista').innerHTML = '<li><div class="esq"></div><div class="esq"></div><div class="esq"></div></li>';
   carregar();
@@ -295,7 +294,7 @@
     $('#fio-agora').innerHTML = hoje.map(e => {
       const sel = e.mencao ? (e.respondida ? '<span class="selo ok">respondida</span>' : '<span class="selo sem">sem resposta</span>') : '';
       const lat = e.latencia_s != null ? ` <span class="mono">· ${fDur(e.latencia_s)} depois</span>` : '';
-      return `<li class="${e.who === 'grok' ? 'g' : ''} ${e.mencao && !e.respondida ? 'sem' : ''}"><span class="mono"><time datetime="${e.ts}" title="${utc(e.ts)}">${fHora(e.ts)}</time> · <a href="${link(e)}">@${e.who}</a></span>${sel}${lat}<p class="q">${esc(e.text)}</p></li>`;
+      return `<li class="${e.who === 'grok' ? 'g' : ''} ${e.mencao && !e.respondida ? 'sem' : ''}"><span class="mono"><time datetime="${esc(e.ts)}" title="${esc(utc(e.ts))}">${fHora(e.ts)}</time> · <a href="${link(e)}">@${esc(e.who)}</a></span>${sel}${lat}<p class="q">${esc(e.text)}</p></li>`;
     }).join('') || '<li>Nenhum post lido hoje.</li>';
     const semHoje = hoje.filter(e => e.mencao && !e.respondida);
     const resp = hoje.find(e => e.who === 'grok');
@@ -309,11 +308,13 @@
     const med = lat.length ? lat[Math.floor(lat.length/2)] : null;
     const men = L.filter(e => e.mencao), sem = men.filter(e => !e.respondida);
     const prim = new Date(I[0].ts), ult = new Date(I[I.length-1].ts);
-    const extra = (M.contagens_perfil || []).filter(c => c.dia < '2026-12-04');
-    const somaL = extra.reduce((a,c) => a + c.lucashrall, 0), somaG = extra.reduce((a,c) => a + c.grok, 0);
+    const noDia = (w, d) => I.filter(e => e.who === w && e.ts.slice(0,10) === d).length;
+    const extra = M.contagens_perfil || [];
+    const somaL = extra.reduce((a,c) => a + Math.max(0, c.lucashrall - noDia('lucashrall', c.dia)), 0);
+    const somaG = extra.reduce((a,c) => a + Math.max(0, c.grok - noDia('grok', c.dia)), 0);
     const kp = [
       ['Dias de fio', Math.floor((ult - prim)/86400000), `de ${prim.toLocaleDateString('pt-BR', BRT)} a ${ult.toLocaleDateString('pt-BR', BRT)}`],
-      ['Posts do titular', nf.format(L.length + somaL), `${nf.format(L.length)} com texto aqui; ${nf.format(somaL)} só contados (29/11–02/12)`],
+      ['Posts do titular', nf.format(L.length + somaL), `${nf.format(L.length)} com texto aqui; ${nf.format(somaL)} só contados (29/11–04/12)`],
       ['Respostas do @grok', nf.format(G.length + somaG), `${nf.format(G.length)} com texto aqui; ${nf.format(somaG)} só contadas`],
       ['Tempo de resposta', med != null ? fDur(med) : '—', `mediana de ${nf.format(lat.length)} replies com alvo identificado`],
       ['Menções sem resposta', nf.format(sem.length), `de ${nf.format(men.length)} menções com texto (${Math.round(100*sem.length/men.length)}%)`]
@@ -362,7 +363,7 @@
     $('#t-lat').innerHTML = `<table><thead><tr><th>Tempo até o reply</th><th class="n">Replies</th></tr></thead><tbody>${cont.map(([n,v]) => `<tr><td>${n}</td><td class="n">${v}</td></tr>`).join('')}</tbody></table>`;
     $('#grok-resumo').innerHTML = `Em ${nf.format(lat.length)} replies com alvo identificado, a mediana até a resposta foi de <strong>${fDur(med)}</strong>; ${cont[0][1] + cont[1][1]} vieram em até 1 minuto. Das ${nf.format(men.length)} menções com texto, ${nf.format(sem.length)} ficaram sem reply visível.`;
     const semLista = sem.slice().reverse().slice(0, 12);
-    $('#sem-resposta').innerHTML = semLista.map(e => `<li class="item"><div class="quando"><time datetime="${e.ts}" title="${utc(e.ts)}">${fData(e.ts)}</time>${e.p ? `<br>P${e.p}` : ''}</div><div><p class="t">${esc(e.text.length > 220 ? e.text.slice(0, 220) + '…' : e.text)}</p><div class="meta"><a href="${link(e)}">abrir no X</a></div></div></li>`).join('') || '<li class="vazio">Nenhuma.</li>';
+    $('#sem-resposta').innerHTML = semLista.map(e => `<li class="item"><div class="quando"><time datetime="${esc(e.ts)}" title="${esc(utc(e.ts))}">${fData(e.ts)}</time>${e.p ? `<br>P${e.p}` : ''}</div><div><p class="t">${esc(e.text.length > 220 ? e.text.slice(0, 220) + '…' : e.text)}</p><div class="meta"><a href="${link(e)}">abrir no X</a></div></div></li>`).join('') || '<li class="vazio">Nenhuma.</li>';
 
     // ---- Camadas
     const camSet = new Map();
@@ -396,7 +397,7 @@
         const m = [e.views != null ? `${nf.format(e.views)} impressões` : '', e.latencia_s != null ? `reply em ${fDur(e.latencia_s)}${e.respondeP ? ' a P' + e.respondeP : ''}` : '', e.kind && /repost/.test(e.kind) ? 'repost' : ''].filter(Boolean);
         const corpo = e.text ? `<p class="t">${esc(e.text)}</p>` : `<p class="t nota">${/repost/.test(e.kind||'') ? 'Repost: o texto do original fica no link.' : 'Sem texto na fonte.'}</p>`;
         const tags = (e.camadas || []).map(c => `<span class="tag">${esc(c)}</span>`).join(' ');
-        return cab + `<li class="item ${e.who === 'grok' ? 'g' : ''}"><div class="quando"><time datetime="${e.ts}" title="${utc(e.ts)}">${fData(e.ts)}</time><br>${e.p ? 'P' + e.p + ' · ' : ''}<span class="quem">@${e.who}</span>${sel}</div><div>${corpo}<div class="meta">${m.map(esc).join(' · ')} ${tags} <a href="${link(e)}">abrir no X</a></div></div></li>`;
+        return cab + `<li class="item ${e.who === 'grok' ? 'g' : ''}"><div class="quando"><time datetime="${esc(e.ts)}" title="${esc(utc(e.ts))}">${fData(e.ts)}</time><br>${e.p ? 'P' + e.p + ' · ' : ''}<span class="quem">@${esc(e.who)}</span>${sel}</div><div>${corpo}<div class="meta">${m.map(esc).join(' · ')} ${tags} <a href="${link(e)}">abrir no X</a></div></div></li>`;
       }).join('');
       $('#mais').hidden = r.length <= lim;
     }
