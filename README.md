@@ -10,6 +10,10 @@ A proposta ao Grok está em [`big-history/PROPOSTA_GROK_v1.md`](big-history/PROP
 
 Estado: a arquitetura curricular tem doze unidades e há três aulas piloto. Revisão científica humana e avaliação de aprendizagem estão pendentes.
 
+## Linha do tempo: @lucashrall ↔ @grok
+
+[`public/linha/`](public/linha/) situa a conversa pública entre a conta @lucashrall e o @grok de 20/09 a 04/12/2026: ritmo por dia, tempo de resposta do @grok, menções sem resposta, camadas por fase e o texto literal dos posts, com link para o X. Os dados vêm dos dossiês do Experimento X (`public/linha/dados.json`). O que ficou fora, por decisão do titular, está listado na própria página.
+
 ## A origem: a operação espacial da Starlink
 
 A operação espacial da Starlink, em duas figuras. Código puro: um HTML, sem framework, sem build, sem coleta.

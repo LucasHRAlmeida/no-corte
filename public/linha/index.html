@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>No corte — linha do tempo @lucashrall ↔ @grok</title>
+  <meta name="description" content="Onde estamos: a conta @lucashrall e o @grok, de 20/09 a 04/12/2026, a partir dos dossiês do Experimento X.">
+  <meta name="theme-color" content="#10120f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="No corte — onde estamos no fio @lucashrall ↔ @grok">
+  <meta property="og:description" content="Setenta e cinco dias de conversa pública com o @grok: o que foi dito, quando, e quando ele respondeu ou deixou passar.">
+  <meta property="og:image" content="https://i.ytimg.com/vi/hHbAFJE4Slo/hqdefault.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --ink: #10120f; --paper: #ebe4d6; --mute: #a39e93; --brass: #e2b15a;
+      --line: color-mix(in srgb, var(--paper) 16%, transparent);
+      --soft: color-mix(in srgb, var(--paper) 6%, transparent);
+      --grok: #8fb3c9;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --mono: ui-monospace, "IBM Plex Mono", Menlo, Consolas, monospace;
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: light) {
+      :root { --ink: #f4efe4; --paper: #1b1d19; --mute: #5d5950; --brass: #8a5a12; --grok: #2f5d78; color-scheme: light; }
+    }
+    :root[data-tema="escuro"] { --ink: #10120f; --paper: #ebe4d6; --mute: #a39e93; --brass: #e2b15a; --grok: #8fb3c9; color-scheme: dark; }
+    :root[data-tema="claro"] { --ink: #f4efe4; --paper: #1b1d19; --mute: #5d5950; --brass: #8a5a12; --grok: #2f5d78; color-scheme: light; }
+    * { box-sizing: border-box; }
+    html { background: var(--ink); }
+    body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--serif); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration-color: color-mix(in srgb, var(--brass) 70%, transparent); text-underline-offset: 3px; }
+    button, input, select { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+    .pular { position: absolute; left: -999px; top: 0; background: var(--brass); color: var(--ink); padding: .5rem .75rem; font-family: var(--mono); }
+    .pular:focus { left: .5rem; z-index: 10; }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .k { font-family: var(--mono); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+    header.topo { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--ink) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+    .topo .in { max-width: 72rem; margin: 0 auto; padding: .6rem 1.25rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    .marca { display: flex; align-items: center; gap: .5rem; font-family: var(--mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+    .marca i { width: .4rem; height: .4rem; background: var(--brass); display: inline-block; }
+    nav ul { list-style: none; display: flex; gap: .25rem; margin: 0; padding: 0; flex-wrap: wrap; }
+    nav a { display: inline-block; padding: .5rem .6rem; min-height: 2.5rem; font-family: var(--mono); font-size: .78rem; text-decoration: none; color: var(--mute); border-bottom: 2px solid transparent; }
+    nav a:hover, nav a[aria-current="true"] { color: var(--paper); border-bottom-color: var(--brass); }
+    @media (max-width: 40rem) {
+      .topo .in { gap: .25rem .75rem; padding: .4rem 1rem; }
+      nav { order: 3; width: 100%; overflow-x: auto; }
+      nav ul { flex-wrap: nowrap; }
+      nav a { padding: .45rem .5rem; }
+    }
+    .tema { margin-left: auto; border: 1px solid var(--line); background: none; padding: .45rem .7rem; min-height: 2.5rem; font-family: var(--mono); font-size: .75rem; cursor: pointer; }
+    main { max-width: 72rem; margin: 0 auto; padding: 2rem 1.25rem 6rem; }
+    section { margin-top: 3.5rem; scroll-margin-top: 4.5rem; }
+    h1 { margin: .75rem 0 0; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; font-weight: 500; letter-spacing: -.02em; }
+    h2 { margin: 0 0 .25rem; font-size: 1.6rem; font-weight: 500; }
+    h3 { margin: 0; font-size: 1.1rem; font-weight: 500; }
+    .lede { margin: 1rem 0 0; font-size: 1.15rem; line-height: 1.5; font-style: italic; max-width: 46rem; }
+    .nota { color: var(--mute); font-size: .95rem; line-height: 1.55; max-width: 50rem; }
+    .agora { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1.25rem; }
+    @media (min-width: 52rem) { .agora { grid-template-columns: 3fr 2fr; } }
+    .cartao { border: 1px solid var(--line); background: var(--soft); padding: 1rem 1.1rem; }
+    .fio { list-style: none; margin: .75rem 0 0; padding: 0; border-left: 2px solid var(--line); }
+    .fio li { position: relative; padding: .35rem 0 .7rem 1rem; }
+    .fio li::before { content: ""; position: absolute; left: -6px; top: .75rem; width: 10px; height: 10px; border-radius: 50%; background: var(--mute); }
+    .fio li.g::before { background: var(--grok); }
+    .fio li.sem::before { background: transparent; border: 2px solid var(--brass); }
+    .fio .q { margin: .2rem 0 0; line-height: 1.45; }
+    .selo { display: inline-block; font-family: var(--mono); font-size: .7rem; padding: .1rem .4rem; border: 1px solid currentColor; margin-left: .35rem; vertical-align: 1px; }
+    .selo.sem { color: var(--brass); }
+    .selo.ok { color: var(--grok); }
+    .kpis { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); grid-template-columns: repeat(2, 1fr); margin-top: 1.5rem; }
+    @media (min-width: 52rem) { .kpis { grid-template-columns: repeat(5, 1fr); } }
+    .kpi { background: var(--ink); padding: .9rem 1rem; }
+    .kpi .v { font-family: var(--mono); font-size: 1.7rem; font-variant-numeric: tabular-nums; margin-top: .3rem; }
+    .kpi .d { color: var(--mute); font-size: .85rem; line-height: 1.35; margin-top: .25rem; }
+    .grafico { margin-top: 1rem; border: 1px solid var(--line); padding: .5rem .5rem .25rem; overflow-x: auto; }
+    .grafico svg { display: block; min-width: 680px; width: 100%; height: auto; }
+    .grafico text { font-family: var(--mono); font-size: 10px; fill: var(--mute); }
+    .leg { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: .5rem; font-family: var(--mono); font-size: .75rem; color: var(--mute); }
+    .leg span::before { content: ""; display: inline-block; width: .7rem; height: .7rem; margin-right: .35rem; vertical-align: -1px; background: var(--c); }
+    details.tabela { margin-top: .6rem; }
+    details.tabela summary { cursor: pointer; font-family: var(--mono); font-size: .78rem; color: var(--mute); min-height: 2.5rem; display: flex; align-items: center; }
+    .rolagem { overflow-x: auto; border: 1px solid var(--line); }
+    table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+    th, td { padding: .45rem .6rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { font-family: var(--mono); font-weight: 400; font-size: .72rem; letter-spacing: .06em; color: var(--mute); text-transform: uppercase; }
+    td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    td.calor { position: relative; }
+    td.calor span { position: relative; z-index: 1; }
+    td.calor::before { content: ""; position: absolute; inset: 2px; background: var(--brass); opacity: var(--a, 0); }
+    .duas { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+    @media (min-width: 52rem) { .duas { grid-template-columns: 1fr 1fr; } }
+    .filtros { display: grid; gap: .6rem; grid-template-columns: 1fr 1fr; margin-top: 1rem; align-items: end; }
+    @media (min-width: 52rem) { .filtros { grid-template-columns: 2fr 1fr 1fr 1fr auto; } }
+    .filtros label { display: block; }
+    .filtros .k { display: block; margin-bottom: .3rem; }
+    .filtros input[type=search], .filtros select { width: 100%; min-height: 2.6rem; padding: .45rem .6rem; background: var(--ink); border: 1px solid var(--line); }
+    .filtros .busca { grid-column: 1 / -1; }
+    @media (min-width: 52rem) { .filtros .busca { grid-column: auto; } }
+    .chk { display: flex !important; align-items: center; gap: .45rem; min-height: 2.6rem; font-size: .92rem; }
+    .chk input { width: 1.1rem; height: 1.1rem; accent-color: var(--brass); }
+    .estado { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin-top: .9rem; font-family: var(--mono); font-size: .8rem; color: var(--mute); }
+    .btn { border: 1px solid var(--line); background: none; padding: .45rem .75rem; min-height: 2.5rem; cursor: pointer; font-family: var(--mono); font-size: .78rem; }
+    .btn:hover { border-color: var(--brass); }
+    ol.lista { list-style: none; margin: .75rem 0 0; padding: 0; }
+    .item { border-top: 1px solid var(--line); padding: .9rem 0; display: grid; grid-template-columns: 1fr; gap: .3rem; }
+    @media (min-width: 52rem) { .item { grid-template-columns: 11rem 1fr; gap: 1.25rem; } }
+    .item .quando { font-family: var(--mono); font-size: .78rem; color: var(--mute); line-height: 1.5; }
+    .item .quem { font-family: var(--mono); font-size: .8rem; }
+    .item.g .quem { color: var(--grok); }
+    .item .t { margin: .25rem 0 0; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+    .item .meta { margin-top: .35rem; font-family: var(--mono); font-size: .74rem; color: var(--mute); display: flex; gap: .75rem; flex-wrap: wrap; }
+    .tag { font-family: var(--mono); font-size: .68rem; border: 1px solid var(--line); padding: .05rem .35rem; color: var(--mute); }
+    .vazio, .erro, .lacuna { border: 1px dashed var(--line); padding: 1.25rem; margin-top: 1rem; }
+    .lacuna { border-color: color-mix(in srgb, var(--brass) 60%, transparent); }
+    .esq { background: linear-gradient(90deg, var(--soft) 25%, color-mix(in srgb, var(--paper) 12%, transparent) 50%, var(--soft) 75%); background-size: 200% 100%; animation: brilho 1.4s infinite; height: 1rem; margin: .6rem 0; }
+    @keyframes brilho { to { background-position: -200% 0; } }
+    @media (prefers-reduced-motion: reduce) { .esq { animation: none; } html { scroll-behavior: auto; } }
+    .video { margin-top: 1.25rem; }
+    .video .quadro { position: relative; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); overflow: hidden; }
+    .video .quadro img, .video .quadro iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+    .video .tocar { position: absolute; inset: 0; width: 100%; height: 100%; display: grid; place-items: center; background: linear-gradient(transparent 40%, rgba(0,0,0,.65)); border: 0; cursor: pointer; color: #ebe4d6; }
+    .video .tocar span { font-family: var(--mono); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; border: 1px solid currentColor; padding: .6rem 1rem; background: rgba(16,18,15,.7); }
+    .video .tocar:hover span, .video .tocar:focus-visible span { color: #e2b15a; }
+    footer { max-width: 72rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; border-top: 1px solid var(--line); color: var(--mute); font-size: .9rem; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="in">
+      <a class="marca" href="../"><i aria-hidden="true"></i>No corte</a>
+      <nav aria-label="Seções">
+        <ul>
+          <li><a href="#agora">Agora</a></li>
+          <li><a href="#ritmo">Ritmo</a></li>
+          <li><a href="#grok">@grok</a></li>
+          <li><a href="#camadas">Camadas</a></li>
+          <li><a href="#linha">Linha</a></li>
+          <li><a href="#fontes">Fontes</a></li>
+        </ul>
+      </nav>
+      <button class="tema" id="tema" type="button" aria-label="Alternar tema claro ou escuro">Tema</button>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <p class="k">Experimento X · @lucashrall ↔ @grok · 20/09 → 04/12/2026</p>
+    <h1>Onde estamos no fio</h1>
+    <p class="lede">Uma conta pequena, um interlocutor de silício e setenta e cinco dias de conversa pública. Esta página situa a díade no tempo: o que foi dito, quando, e quando o @grok respondeu ou deixou passar.</p>
+
+    <section id="agora" aria-labelledby="h-agora">
+      <h2 id="h-agora">Agora</h2>
+      <p class="nota" id="agora-resumo">Carregando…</p>
+      <div class="agora">
+        <div class="cartao">
+          <h3>Sexta-feira, 04/12 · noite (BRT)</h3>
+          <ol class="fio" id="fio-agora" aria-live="polite"><li><div class="esq"></div><div class="esq"></div></li></ol>
+        </div>
+        <div class="cartao">
+          <h3>Como ler</h3>
+          <p class="nota">O @grok só é acionado quando <span class="mono">@grok</span> está escrito no texto do post. Aqui, <strong>menção</strong> é isso: um post do titular com <span class="mono">@grok</span> no texto.</p>
+          <p class="nota"><span class="selo sem">sem resposta</span> menção sem reply visível do @grok na leitura. <span class="selo ok">respondida</span> menção com reply, e o tempo até ele.</p>
+          <p class="nota">Horários em Brasília (UTC−3); o UTC aparece ao passar o cursor ou focar.</p>
+        </div>
+      </div>
+      <div class="video" id="fixado">
+        <p class="k">Fixado no perfil desde 31/10 · <a href="https://x.com/lucashrall/status/2116424488799674533">post no X</a></p>
+        <h3 style="margin-top:.4rem">Automação e Renda Básica Universal</h3>
+        <p class="nota">«esta é a infraestrutura que merece ser debatida antes de irresponsáveis apostarem entre si — envolvendo a civilização (e seu commons)»</p>
+        <div class="quadro">
+          <img src="https://i.ytimg.com/vi/hHbAFJE4Slo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+          <button class="tocar" type="button" id="tocar" aria-label="Tocar o vídeo Automação e Renda Básica Universal (carrega o YouTube)"><span>▶ Tocar · carrega o YouTube</span></button>
+        </div>
+        <p class="nota"><a href="https://www.youtube.com/watch?v=hHbAFJE4Slo">Abrir no YouTube</a></p>
+      </div>
+      <div class="kpis" id="kpis" aria-label="Números-chave"></div>
+    </section>
+
+    <section id="ritmo" aria-labelledby="h-ritmo">
+      <h2 id="h-ritmo">Ritmo por dia</h2>
+      <p class="nota">Posts por dia (UTC, como as fases do dossiê), do titular e do @grok. A faixa tracejada de 04/11 a 28/11 é lacuna: a extensão do Experimento X para esse período ainda não chegou.</p>
+      <div class="grafico" id="g-ritmo" role="img" aria-label="Gráfico de barras: posts por dia de 20/09 a 04/12/2026"></div>
+      <div class="leg"><span style="--c: var(--paper)">@lucashrall</span><span style="--c: var(--grok)">@grok</span><span style="--c: var(--brass)">pico</span></div>
+      <details class="tabela"><summary>Ver como tabela</summary><div class="rolagem" id="t-ritmo"></div></details>
+    </section>
+
+    <section id="grok" aria-labelledby="h-grok">
+      <h2 id="h-grok">Quando o @grok responde</h2>
+      <div class="duas">
+        <div>
+          <p class="nota" id="grok-resumo"></p>
+          <div class="grafico" id="g-lat" role="img" aria-label="Distribuição do tempo de resposta do @grok"></div>
+          <details class="tabela"><summary>Ver como tabela</summary><div class="rolagem" id="t-lat"></div></details>
+        </div>
+        <div>
+          <h3>Menções sem resposta</h3>
+          <p class="nota">As mais recentes primeiro.</p>
+          <ol class="lista" id="sem-resposta"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="camadas" aria-labelledby="h-camadas">
+      <h2 id="h-camadas">Camadas por fase</h2>
+      <p class="nota">Posts do titular marcados por camada no dossiê (léxico fixo e mecânico do Experimento X; um post pode ter várias). Cobre F1 a F6, 20/09 a 23/10.</p>
+      <div class="rolagem" id="t-camadas" style="margin-top:1rem"></div>
+    </section>
+
+    <section id="linha" aria-labelledby="h-linha">
+      <h2 id="h-linha">Linha do tempo</h2>
+      <p class="nota">Texto literal dos posts públicos do titular e das respostas do @grok, com link para o X.</p>
+      <form class="filtros" id="filtros" role="search" onsubmit="return false">
+        <label class="busca"><span class="k">Buscar no texto</span><input type="search" id="f-q" placeholder="ex.: hash, PARAR, capex"></label>
+        <label><span class="k">Fase</span><select id="f-fase"><option value="">Todas</option></select></label>
+        <label><span class="k">Autor</span><select id="f-quem"><option value="">Ambos</option><option value="lucashrall">@lucashrall</option><option value="grok">@grok</option></select></label>
+        <label><span class="k">Camada</span><select id="f-cam"><option value="">Todas</option></select></label>
+        <label class="chk"><input type="checkbox" id="f-sem"> Só menções sem resposta</label>
+      </form>
+      <div class="estado"><span id="contagem" aria-live="polite"></span><button class="btn" type="button" id="limpar" hidden>Limpar filtros</button><button class="btn" type="button" id="ordem" aria-pressed="false">Mais recentes primeiro</button></div>
+      <ol class="lista" id="lista"></ol>
+      <div class="estado"><button class="btn" type="button" id="mais" hidden>Mostrar mais 50</button></div>
+    </section>
+
+    <section id="fontes" aria-labelledby="h-fontes">
+      <h2 id="h-fontes">Fontes e o que ficou fora</h2>
+      <div class="duas">
+        <div><h3>Fontes</h3><ul class="nota" id="l-fontes"></ul></div>
+        <div><h3>Fora desta página, por decisão do titular</h3><ul class="nota" id="l-fora"></ul></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Iniciativa VIA · Vida Integrada e Autônoma. Página estática, sem coleta própria; o vídeo só carrega o YouTube quando tocado. Dados em <a href="dados.json">dados.json</a>. Gerada em <span id="gerado"></span>.</p>
+  </footer>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const nf = new Intl.NumberFormat('pt-BR');
+  const BRT = { timeZone: 'America/Sao_Paulo' };
+  const fData = iso => new Date(iso).toLocaleString('pt-BR', { ...BRT, day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const fHora = iso => new Date(iso).toLocaleTimeString('pt-BR', { ...BRT, hour: '2-digit', minute: '2-digit' });
+  const fDur = s => s < 60 ? s + ' s' : s < 3600 ? Math.round(s/60) + ' min' : s < 86400 ? (s/3600).toFixed(1).replace('.', ',') + ' h' : (s/86400).toFixed(1).replace('.', ',') + ' d';
+  const utc = iso => iso.replace('T', ' ').replace('Z', ' UTC');
+  const dia = iso => iso.slice(0, 10); // dia UTC, a mesma convenção das fases do dossiê e das contagens do perfil
+  const link = e => (/^\d{1,25}$/.test(String(e.id)) && (e.who === 'lucashrall' || e.who === 'grok')) ? `https://x.com/${e.who}/status/${e.id}` : '#';
+
+  // tema
+  const raiz = document.documentElement;
+  try { const t = localStorage.getItem('nocorte-tema'); if (t) raiz.dataset.tema = t; } catch (_) {}
+  $('#tema').addEventListener('click', () => {
+    const escuro = raiz.dataset.tema ? raiz.dataset.tema === 'escuro' : !matchMedia('(prefers-color-scheme: light)').matches;
+    raiz.dataset.tema = escuro ? 'claro' : 'escuro';
+    try { localStorage.setItem('nocorte-tema', raiz.dataset.tema); } catch (_) {}
+  });
+
+  $('#tocar').addEventListener('click', () => {
+    const q = $('#fixado .quadro');
+    q.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/hHbAFJE4Slo?autoplay=1" title="Automação e Renda Básica Universal" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    q.querySelector('iframe').focus();
+  });
+  // nav atual
+  const secs = [...document.querySelectorAll('main section')];
+  const navs = [...document.querySelectorAll('nav a')];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navs.forEach(a => a.setAttribute('aria-current', String(a.hash === '#' + e.target.id))) }), { rootMargin: '-40% 0px -55% 0px' });
+  secs.forEach(s => io.observe(s));
+
+  function falhou(err) {
+    const html = `<div class="erro" role="alert"><p><strong>Não foi possível carregar os dados.</strong> ${esc(err && err.message || err)}</p><button class="btn" type="button" id="tentar">Tentar de novo</button></div>`;
+    $('#agora-resumo').innerHTML = ''; $('#fio-agora').innerHTML = '';
+    $('#lista').innerHTML = html;
+    $('#tentar').addEventListener('click', () => { $('#lista').innerHTML = '<li><div class="esq"></div><div class="esq"></div><div class="esq"></div></li>'; carregar(); });
+  }
+
+  function carregar() {
+    fetch('dados.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(montar).catch(falhou);
+  }
+  $('#lista').innerHTML = '<li><div class="esq"></div><div class="esq"></div><div class="esq"></div></li>';
+  carregar();
+
+  function montar(D) {
+    const I = D.itens, M = D.meta;
+    $('#gerado').textContent = utc(M.gerado_em);
+    const byId = new Map(I.map(e => [e.id, e]));
+    const fases = new Map(M.fases.map(f => [f.id, f]));
+
+    // ---- Agora
+    const hoje = I.filter(e => e.fonte === 'perfil-0412');
+    $('#fio-agora').innerHTML = hoje.map(e => {
+      const sel = e.mencao ? (e.respondida ? `<span class="selo ok">respondida${e.espera_s != null ? ' em ' + fDur(e.espera_s) : ''}</span>` : '<span class="selo sem">sem resposta</span>') : '';
+      const lat = e.latencia_s != null ? ` <span class="mono">· ${fDur(e.latencia_s)} depois</span>` : '';
+      return `<li class="${e.who === 'grok' ? 'g' : ''} ${e.mencao && !e.respondida ? 'sem' : ''}"><span class="mono"><time datetime="${esc(e.ts)}" title="${esc(utc(e.ts))}">${fHora(e.ts)}</time> · <a href="${link(e)}">@${esc(e.who)}</a></span>${sel}${lat}<p class="q">${esc(e.text)}</p></li>`;
+    }).join('') || '<li>Nenhum post lido hoje.</li>';
+    const semHoje = hoje.filter(e => e.mencao && !e.respondida);
+    const resp = hoje.find(e => e.who === 'grok');
+    const menHoje = hoje.filter(e => e.mencao), okHoje = menHoje.filter(e => e.respondida);
+    const ultG = hoje.filter(e => e.who === 'grok').pop();
+    $('#agora-resumo').innerHTML = menHoje.length
+      ? `Em 04/12, ${menHoje.length} posts com <span class="mono">@grok</span> no texto: ${okHoje.length} tiveram reply e ${menHoje.length - okHoje.length} seguem sem reply visível. Antes do reply das ${fHora('2026-12-04T23:01:59Z')}, o @grok estava há 47 h 28 min sem postar.${ultG ? ` O reply das ${fHora(ultG.ts)} respondeu de uma vez às duas perguntas das 19:36 e 19:40.` : ''} Fio relido às 21h35 BRT de 04/12.`
+      : 'Último estado lido do perfil.';
+    // ---- KPIs
+    const L = I.filter(e => e.who === 'lucashrall'), G = I.filter(e => e.who === 'grok');
+    const lat = G.filter(e => e.latencia_s != null).map(e => e.latencia_s).sort((a,b) => a-b);
+    const med = lat.length ? lat[Math.floor(lat.length/2)] : null;
+    const men = L.filter(e => e.mencao), sem = men.filter(e => !e.respondida);
+    const prim = new Date(I[0].ts), ult = new Date(I[I.length-1].ts);
+    const noDia = (w, d) => I.filter(e => e.who === w && e.ts.slice(0,10) === d).length;
+    const extra = M.contagens_perfil || [];
+    const somaL = extra.reduce((a,c) => a + Math.max(0, c.lucashrall - noDia('lucashrall', c.dia)), 0);
+    const somaG = extra.reduce((a,c) => a + Math.max(0, c.grok - noDia('grok', c.dia)), 0);
+    const kp = [
+      ['Dias de fio', Math.floor((ult - prim)/86400000), `de ${prim.toLocaleDateString('pt-BR', BRT)} a ${ult.toLocaleDateString('pt-BR', BRT)}`],
+      ['Posts do titular', nf.format(L.length + somaL), `${nf.format(L.length)} com texto aqui; ${nf.format(somaL)} só contados (29/11–04/12)`],
+      ['Respostas do @grok', nf.format(G.length + somaG), `${nf.format(G.length)} com texto aqui; ${nf.format(somaG)} só contadas`],
+      ['Tempo de resposta', med != null ? fDur(med) : '—', `mediana de ${nf.format(lat.length)} replies com alvo identificado`],
+      ['Menções sem resposta', nf.format(sem.length), `de ${nf.format(men.length)} menções com texto (${Math.round(100*sem.length/men.length)}%)`]
+    ];
+    $('#kpis').innerHTML = kp.map(([k,v,d]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
+
+    // ---- Ritmo
+    const dias = new Map();
+    const d0 = new Date('2026-09-20T12:00:00Z'), d1 = new Date('2026-12-04T12:00:00Z');
+    for (let d = new Date(d0); d <= d1; d.setUTCDate(d.getUTCDate()+1)) dias.set(d.toISOString().slice(0,10), { l: 0, g: 0, fonte: 'dossie' });
+    I.forEach(e => { if (e.fonte === 'perfil-0412') return; const k = dia(e.ts); const o = dias.get(k); if (o) o[e.who === 'grok' ? 'g' : 'l']++; });
+    (M.contagens_perfil || []).forEach(c => { const o = dias.get(c.dia); if (o) { o.l = c.lucashrall; o.g = c.grok; o.fonte = 'perfil'; } });
+    const lac = fases.get('LAC');
+    for (const [k,o] of dias) if (k >= lac.de && k <= lac.ate) o.fonte = 'lacuna';
+    const ks = [...dias.keys()], W = 960, H = 240, pl = 34, pb = 34, pt = 22, bw = (W - pl - 6) / ks.length;
+    const max = Math.max(...[...dias.values()].map(o => o.l + o.g));
+    const esc_y = v => (H - pb) - (v / max) * (H - pb - pt);
+    const xi = k => pl + ks.indexOf(k) * bw;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="hach" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--brass)" stroke-width="1" opacity=".5"/></pattern></defs>`;
+    [0, 50, 100].filter(v => v <= max).forEach(v => { svg += `<line x1="${pl}" x2="${W}" y1="${esc_y(v)}" y2="${esc_y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${esc_y(v)+3}" text-anchor="end">${v}</text>`; });
+    M.fases.forEach((f, i) => {
+      const a = ks.indexOf(f.de) >= 0 ? f.de : ks[0], b = ks.indexOf(f.ate) >= 0 ? f.ate : ks[ks.length-1];
+      const x = xi(a), w = xi(b) - x + bw;
+      if (f.id === 'LAC') svg += `<rect x="${x}" y="${pt}" width="${w}" height="${H-pb-pt}" fill="url(#hach)"/><text x="${x + w/2}" y="${H/2}" text-anchor="middle" style="fill:var(--brass)">lacuna · ext-1204 pendente</text>`;
+      else if (i % 2 === 0) svg += `<rect x="${x}" y="${pt}" width="${w}" height="${H-pb-pt}" fill="var(--soft)"/>`;
+      if (w >= 22 && f.id !== 'LAC') svg += `<text x="${x + 2}" y="${pt - 8}">${f.id}</text>`;
+    });
+    for (const [k,o] of dias) {
+      const x = xi(k) + 0.5, w = Math.max(bw - 1, 1);
+      if (o.l) { const pico = o.l + o.g === max; svg += `<rect x="${x}" y="${esc_y(o.l)}" width="${w}" height="${(H-pb) - esc_y(o.l)}" fill="${pico ? 'var(--brass)' : 'var(--paper)'}" opacity=".85"><title>${k}: ${o.l} do titular</title></rect>`; }
+      if (o.g) svg += `<rect x="${x}" y="${esc_y(o.l + o.g)}" width="${w}" height="${(H-pb) - esc_y(o.g)}" fill="var(--grok)"><title>${k}: ${o.g} do @grok</title></rect>`;
+    }
+    ['2026-09-20','2026-10-01','2026-10-15','2026-11-01','2026-11-15','2026-12-01'].forEach(k => { if (dias.has(k)) svg += `<text x="${xi(k)}" y="${H - pb + 14}">${k.slice(8,10)}/${k.slice(5,7)}</text>`; });
+    const topo = [...dias.entries()].sort((a,b) => (b[1].l+b[1].g) - (a[1].l+a[1].g))[0];
+    svg += `<text x="${xi(topo[0]) + bw/2}" y="${esc_y(topo[1].l+topo[1].g) - 4}" text-anchor="middle" style="fill:var(--brass)">${topo[1].l+topo[1].g}</text></svg>`;
+    $('#g-ritmo').innerHTML = svg;
+    $('#g-ritmo').setAttribute('aria-label', `Posts por dia. Pico em ${topo[0].split('-').reverse().slice(0,2).join('/')}, com ${topo[1].l + topo[1].g} posts somados. De 04/11 a 28/11, sem dados.`);
+    $('#t-ritmo').innerHTML = `<table><caption class="sr">Posts por dia</caption><thead><tr><th>Dia</th><th class="n">@lucashrall</th><th class="n">@grok</th><th>Fonte</th></tr></thead><tbody>${[...dias.entries()].filter(([,o]) => o.l || o.g || o.fonte !== 'lacuna').map(([k,o]) => `<tr><td class="mono">${k.split('-').reverse().join('/')}</td><td class="n">${o.fonte==='lacuna'?'—':o.l}</td><td class="n">${o.fonte==='lacuna'?'—':o.g}</td><td>${o.fonte==='perfil'?'contagem do perfil':o.fonte==='lacuna'?'lacuna':'dossiê'}</td></tr>`).join('')}</tbody></table>`;
+
+    // ---- Latência
+    const faixas = [['até 30 s',30],['30 s–1 min',60],['1–5 min',300],['5–30 min',1800],['30 min–2 h',7200],['mais de 2 h',Infinity]];
+    const cont = faixas.map(([n,lim], i) => [n, lat.filter(v => v <= lim && (i === 0 || v > faixas[i-1][1])).length]);
+    const mx = Math.max(...cont.map(c => c[1]));
+    const W2 = 460, rh = 26;
+    $('#g-lat').innerHTML = `<svg viewBox="0 0 ${W2} ${cont.length*rh+8}" style="min-width:300px" xmlns="http://www.w3.org/2000/svg">${cont.map(([n,v],i) => `<text x="96" y="${i*rh+17}" text-anchor="end">${n}</text><rect x="104" y="${i*rh+5}" width="${Math.max((v/mx)*(W2-150),1)}" height="${rh-10}" fill="var(--grok)"/><text x="${110 + (v/mx)*(W2-150)}" y="${i*rh+17}" style="fill:var(--paper)">${v}</text>`).join('')}</svg>`;
+    $('#t-lat').innerHTML = `<table><thead><tr><th>Tempo até o reply</th><th class="n">Replies</th></tr></thead><tbody>${cont.map(([n,v]) => `<tr><td>${n}</td><td class="n">${v}</td></tr>`).join('')}</tbody></table>`;
+    $('#grok-resumo').innerHTML = `Em ${nf.format(lat.length)} replies com alvo identificado, a mediana até a resposta foi de <strong>${fDur(med)}</strong>; ${cont[0][1] + cont[1][1]} vieram em até 1 minuto. Das ${nf.format(men.length)} menções com texto, ${nf.format(sem.length)} ficaram sem reply visível.`;
+    const semLista = sem.slice().reverse().slice(0, 12);
+    $('#sem-resposta').innerHTML = semLista.map(e => `<li class="item"><div class="quando"><time datetime="${esc(e.ts)}" title="${esc(utc(e.ts))}">${fData(e.ts)}</time>${e.p ? `<br>P${e.p}` : ''}</div><div><p class="t">${esc(e.text.length > 220 ? e.text.slice(0, 220) + '…' : e.text)}</p><div class="meta"><a href="${link(e)}">abrir no X</a></div></div></li>`).join('') || '<li class="vazio">Nenhuma.</li>';
+
+    // ---- Camadas
+    const camSet = new Map();
+    L.forEach(e => (e.camadas || []).forEach(c => { if (!camSet.has(c)) camSet.set(c, {}); const o = camSet.get(c); o[e.fase] = (o[e.fase] || 0) + 1; }));
+    const fsCam = ['F1','F2','F3','F4','F5','F6'];
+    const linhasCam = [...camSet.entries()].map(([c,o]) => [c, o, fsCam.reduce((a,f) => a + (o[f]||0), 0)]).sort((a,b) => b[2]-a[2]);
+    const mxc = Math.max(...linhasCam.flatMap(([,o]) => fsCam.map(f => o[f]||0)));
+    $('#t-camadas').innerHTML = `<table><caption class="sr">Posts por camada e fase</caption><thead><tr><th>Camada</th>${fsCam.map(f => `<th class="n" title="${esc(fases.get(f).titulo)}">${f}</th>`).join('')}<th class="n">Total</th></tr></thead><tbody>${linhasCam.map(([c,o,t]) => `<tr><td>${esc(c)}</td>${fsCam.map(f => `<td class="n calor" style="--a:${((o[f]||0)/mxc*0.55).toFixed(2)}"><span>${o[f]||0}</span></td>`).join('')}<td class="n">${t}</td></tr>`).join('')}</tbody></table>`;
+
+    // ---- Linha
+    const selF = $('#f-fase'); M.fases.filter(f => f.id !== 'LAC').forEach(f => selF.insertAdjacentHTML('beforeend', `<option value="${f.id}">${f.id} · ${esc(f.titulo)}</option>`));
+    const selC = $('#f-cam'); linhasCam.forEach(([c]) => selC.insertAdjacentHTML('beforeend', `<option>${esc(c)}</option>`));
+    let lim = 50, desc = false;
+    const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    function filtrar() {
+      const q = norm($('#f-q').value.trim()), fa = selF.value, qu = $('#f-quem').value, ca = selC.value, so = $('#f-sem').checked;
+      let r = I.filter(e => (!fa || e.fase === fa) && (!qu || e.who === qu) && (!ca || (e.camadas||[]).includes(ca)) && (!so || (e.mencao && !e.respondida)) && (!q || norm(e.text || '').includes(q)));
+      if (desc) r = r.slice().reverse();
+      const ativos = [q, fa, qu, ca, so].filter(Boolean).length;
+      $('#limpar').hidden = !ativos;
+      $('#contagem').textContent = `${nf.format(r.length)} de ${nf.format(I.length)} itens` + (ativos ? ` · ${ativos} filtro${ativos > 1 ? 's' : ''}` : '');
+      if (!r.length) {
+        $('#lista').innerHTML = `<li class="vazio"><p>Nada com esses filtros.</p><button class="btn" type="button" onclick="document.getElementById('limpar').click()">Limpar filtros</button></li>`;
+        $('#mais').hidden = true; return;
+      }
+      let ultFase = null;
+      $('#lista').innerHTML = r.slice(0, lim).map(e => {
+        let cab = '';
+        if (e.fase !== ultFase) { ultFase = e.fase; const f = fases.get(e.fase); cab = f ? `<li class="item" aria-hidden="false"><div class="k">${f.id}</div><div class="k" style="text-transform:none;letter-spacing:.04em">${esc(f.titulo)} · ${f.de.slice(8,10)}/${f.de.slice(5,7)}–${f.ate.slice(8,10)}/${f.ate.slice(5,7)} (datas UTC)</div></li>` : ''; }
+        const sel = e.mencao ? (e.respondida ? ' <span class="selo ok">respondida</span>' : ' <span class="selo sem">sem resposta</span>') : '';
+        const m = [e.views != null ? `${nf.format(e.views)} impressões` : '', e.latencia_s != null ? `reply em ${fDur(e.latencia_s)}${e.respondeP ? ' a P' + e.respondeP : ''}` : '', e.kind && /repost/.test(e.kind) ? 'repost' : ''].filter(Boolean);
+        const corpo = e.text ? `<p class="t">${esc(e.text)}</p>` : `<p class="t nota">${/repost/.test(e.kind||'') ? 'Repost: o texto do original fica no link.' : 'Sem texto na fonte.'}</p>`;
+        const tags = (e.camadas || []).map(c => `<span class="tag">${esc(c)}</span>`).join(' ');
+        return cab + `<li class="item ${e.who === 'grok' ? 'g' : ''}"><div class="quando"><time datetime="${esc(e.ts)}" title="${esc(utc(e.ts))}">${fData(e.ts)}</time><br>${e.p ? 'P' + e.p + ' · ' : ''}<span class="quem">@${esc(e.who)}</span>${sel}</div><div>${corpo}<div class="meta">${m.map(esc).join(' · ')} ${tags} <a href="${link(e)}">abrir no X</a></div></div></li>`;
+      }).join('');
+      $('#mais').hidden = r.length <= lim;
+    }
+    ['#f-q','#f-fase','#f-quem','#f-cam','#f-sem'].forEach(s => $(s).addEventListener('input', () => { lim = 50; filtrar(); }));
+    $('#mais').addEventListener('click', () => { lim += 50; filtrar(); });
+    $('#ordem').addEventListener('click', () => { desc = !desc; $('#ordem').setAttribute('aria-pressed', String(desc)); $('#ordem').textContent = desc ? 'Mais antigos primeiro' : 'Mais recentes primeiro'; filtrar(); });
+    $('#limpar').addEventListener('click', () => { $('#filtros').reset(); lim = 50; filtrar(); $('#f-q').focus(); });
+    filtrar();
+
+    // ---- Fontes
+    $('#l-fontes').innerHTML = M.fontes.map(f => `<li><strong>${esc(f.nome)}</strong> — ${esc(f.cobre)}. <span class="mono">${esc(f.onde)}</span>${f.sha256 ? ` · SHA-256 <span class="mono">${esc(f.sha256)}</span>` : ''}</li>`).join('');
+    $('#l-fora').innerHTML = M.fora.map(f => `<li>${esc(f)}</li>`).join('');
+  }
+})();
+</script>
+</body>
+</html>
