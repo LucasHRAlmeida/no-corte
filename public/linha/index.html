@@ -292,15 +292,16 @@
     // ---- Agora
     const hoje = I.filter(e => e.fonte === 'perfil-0412');
     $('#fio-agora').innerHTML = hoje.map(e => {
-      const sel = e.mencao ? (e.respondida ? '<span class="selo ok">respondida</span>' : '<span class="selo sem">sem resposta</span>') : '';
+      const sel = e.mencao ? (e.respondida ? `<span class="selo ok">respondida${e.espera_s != null ? ' em ' + fDur(e.espera_s) : ''}</span>` : '<span class="selo sem">sem resposta</span>') : '';
       const lat = e.latencia_s != null ? ` <span class="mono">· ${fDur(e.latencia_s)} depois</span>` : '';
       return `<li class="${e.who === 'grok' ? 'g' : ''} ${e.mencao && !e.respondida ? 'sem' : ''}"><span class="mono"><time datetime="${esc(e.ts)}" title="${esc(utc(e.ts))}">${fHora(e.ts)}</time> · <a href="${link(e)}">@${esc(e.who)}</a></span>${sel}${lat}<p class="q">${esc(e.text)}</p></li>`;
     }).join('') || '<li>Nenhum post lido hoje.</li>';
     const semHoje = hoje.filter(e => e.mencao && !e.respondida);
     const resp = hoje.find(e => e.who === 'grok');
-    const menHoje = hoje.filter(e => e.mencao);
-    $('#agora-resumo').innerHTML = resp
-      ? `Hoje, ${menHoje.length} posts com <span class="mono">@grok</span> no texto. Só o de ${fHora(byId.get(resp.respondeId).ts)} teve reply, ${fDur(resp.latencia_s)} depois; os ${semHoje.length} outros seguem sem reply visível. Leitura do perfil às 20h25 de 04/12 (BRT).`
+    const menHoje = hoje.filter(e => e.mencao), okHoje = menHoje.filter(e => e.respondida);
+    const ultG = hoje.filter(e => e.who === 'grok').pop();
+    $('#agora-resumo').innerHTML = menHoje.length
+      ? `Em 04/12, ${menHoje.length} posts com <span class="mono">@grok</span> no texto: ${okHoje.length} tiveram reply e ${menHoje.length - okHoje.length} seguem sem reply visível. Antes do reply das ${fHora('2026-12-04T23:01:59Z')}, o @grok estava há 47 h 28 min sem postar.${ultG ? ` O reply das ${fHora(ultG.ts)} respondeu de uma vez às duas perguntas das 19:36 e 19:40.` : ''} Fio relido às 21h35 BRT de 04/12.`
       : 'Último estado lido do perfil.';
     // ---- KPIs
     const L = I.filter(e => e.who === 'lucashrall'), G = I.filter(e => e.who === 'grok');
