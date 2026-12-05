@@ -181,7 +181,7 @@
 
     <section id="ritmo" aria-labelledby="h-ritmo">
       <h2 id="h-ritmo">Ritmo por dia</h2>
-      <p class="nota">Posts por dia, do titular e do @grok, com as fases do dossiê. A faixa tracejada de 04/11 a 28/11 é lacuna: a extensão do Experimento X para esse período ainda não chegou.</p>
+      <p class="nota">Posts por dia (UTC, como as fases do dossiê), do titular e do @grok. A faixa tracejada de 04/11 a 28/11 é lacuna: a extensão do Experimento X para esse período ainda não chegou.</p>
       <div class="grafico" id="g-ritmo" role="img" aria-label="Gráfico de barras: posts por dia de 20/09 a 04/12/2026"></div>
       <div class="leg"><span style="--c: var(--paper)">@lucashrall</span><span style="--c: var(--grok)">@grok</span><span style="--c: var(--brass)">pico</span></div>
       <details class="tabela"><summary>Ver como tabela</summary><div class="rolagem" id="t-ritmo"></div></details>
@@ -247,7 +247,7 @@
   const fHora = iso => new Date(iso).toLocaleTimeString('pt-BR', { ...BRT, hour: '2-digit', minute: '2-digit' });
   const fDur = s => s < 60 ? s + ' s' : s < 3600 ? Math.round(s/60) + ' min' : s < 86400 ? (s/3600).toFixed(1).replace('.', ',') + ' h' : (s/86400).toFixed(1).replace('.', ',') + ' d';
   const utc = iso => iso.replace('T', ' ').replace('Z', ' UTC');
-  const dia = iso => new Date(iso).toLocaleDateString('sv-SE', BRT);
+  const dia = iso => iso.slice(0, 10); // dia UTC, a mesma convenção das fases do dossiê e das contagens do perfil
   const link = e => (/^\d{1,25}$/.test(String(e.id)) && (e.who === 'lucashrall' || e.who === 'grok')) ? `https://x.com/${e.who}/status/${e.id}` : '#';
 
   // tema
@@ -393,7 +393,7 @@
       let ultFase = null;
       $('#lista').innerHTML = r.slice(0, lim).map(e => {
         let cab = '';
-        if (e.fase !== ultFase) { ultFase = e.fase; const f = fases.get(e.fase); cab = f ? `<li class="item" aria-hidden="false"><div class="k">${f.id}</div><div class="k" style="text-transform:none;letter-spacing:.04em">${esc(f.titulo)} · ${f.de.slice(8,10)}/${f.de.slice(5,7)}–${f.ate.slice(8,10)}/${f.ate.slice(5,7)}</div></li>` : ''; }
+        if (e.fase !== ultFase) { ultFase = e.fase; const f = fases.get(e.fase); cab = f ? `<li class="item" aria-hidden="false"><div class="k">${f.id}</div><div class="k" style="text-transform:none;letter-spacing:.04em">${esc(f.titulo)} · ${f.de.slice(8,10)}/${f.de.slice(5,7)}–${f.ate.slice(8,10)}/${f.ate.slice(5,7)} (datas UTC)</div></li>` : ''; }
         const sel = e.mencao ? (e.respondida ? ' <span class="selo ok">respondida</span>' : ' <span class="selo sem">sem resposta</span>') : '';
         const m = [e.views != null ? `${nf.format(e.views)} impressões` : '', e.latencia_s != null ? `reply em ${fDur(e.latencia_s)}${e.respondeP ? ' a P' + e.respondeP : ''}` : '', e.kind && /repost/.test(e.kind) ? 'repost' : ''].filter(Boolean);
         const corpo = e.text ? `<p class="t">${esc(e.text)}</p>` : `<p class="t nota">${/repost/.test(e.kind||'') ? 'Repost: o texto do original fica no link.' : 'Sem texto na fonte.'}</p>`;
