@@ -409,7 +409,7 @@
     filtrar();
 
     // ---- Fontes
-    $('#l-fontes').innerHTML = M.fontes.map(f => `<li><strong>${esc(f.nome)}</strong> — ${esc(f.cobre)}. <span class="mono">${esc(f.onde)}</span>${f.sha256 ? ` · SHA-256 <span class="mono">${esc(f.sha256)}</span>` : ''}</li>`).join('');
+    $('#l-fontes').innerHTML = M.fontes.map(f => `<li><strong>${esc(f.nome)}</strong> — ${esc(f.cobre)}. <span class="mono">${f.url ? `<a href="${esc(f.url)}">${esc(f.onde)}</a>` : esc(f.onde)}</span>${f.sha256 ? ` · SHA-256 <span class="mono">${esc(f.sha256)}</span>` : ''}</li>`).join('');
     $('#l-fora').innerHTML = M.fora.map(f => `<li>${esc(f)}</li>`).join('');
   }
 })();
