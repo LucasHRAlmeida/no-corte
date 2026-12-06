@@ -1,0 +1,58 @@
+# Errata da linha do tempo
+
+Registro das correções feitas na página `public/linha/` depois da mescla do pedido de incorporação nº 3, em 06/12/2026, a pedido do titular («sobe»). Cada item diz o que estava, o que ficou e a fonte pública. O erro útil é o erro rastreável: nada foi apagado sem registro.
+
+Fonte pública de todos os posts citados: `https://x.com/lucashrall/status/ID` (titular) e `https://x.com/grok/status/ID` (@grok).
+
+## 1. Fontes (`meta.fontes`)
+
+- **Estava:** os campos «onde» e os nomes de duas fontes descreviam pastas e conversas internas, além de nomear quem fez a leitura do perfil.
+- **Ficou:** descrição neutra («dossiê do Experimento X, versão de 03/11») e o link público do perfil, https://x.com/lucashrall. O `sha256` do dossiê permanece.
+- **Fonte pública:** https://x.com/lucashrall
+
+## 2. Nota do gráfico (linha 184 do `index.html`)
+
+- **Estava:** «a extensão do Experimento X para esse período ainda não chegou».
+- **Ficou:** a extensão existe (1.860 registros) e aguarda a decisão do titular. Depois da decisão de 06/12, o texto passou a dizer que ela foi incorporada e que a única lacuna é de 24/10 a 01/11.
+
+## 3. Posts de 04/12 que faltavam
+
+Incluídos, com o texto literal e o horário UTC:
+
+| Post | Horário (UTC) | Texto |
+| --- | --- | --- |
+| [2128984541868278247](https://x.com/lucashrall/status/2128984541868278247) | 04/12 22:47:24 | `https://t.co/n4dCzP3RHG` e «Música da noite do dia 04 de dezembro 22:47 UTC» |
+| [2128988128480264555](https://x.com/lucashrall/status/2128988128480264555) | 04/12 23:01:39 | `https://t.co/kF7bOe8eGU` |
+
+## 4. Reply truncado do @grok
+
+- **Post:** [2128989218483388709](https://x.com/grok/status/2128989218483388709), 04/12 23:05:59 UTC.
+- **Estava:** o texto terminava em «(benzeno, formaldeído […] (trecho; o texto segue no X)».
+- **Ficou:** o texto integral, com a parte sobre a escala 6x1, vindo do campo de post longo da API do X.
+
+## 5. Desvios do texto literal em 04/12
+
+| Post | Estava | Ficou |
+| --- | --- | --- |
+| [2128981812345008252](https://x.com/lucashrall/status/2128981812345008252) | quebras de linha trocadas por espaço; «CDB, THC» e «Isso» com um espaço só; sem o link do fim | quebras de linha, os dois espaços depois de «CDB,» e de «causais?», e o link `https://t.co/F1XVar30PR` (cita o post da Reuters) |
+| [2128983963616129045](https://x.com/lucashrall/status/2128983963616129045) | terminava em «também?!» | termina em «também?! 🥸» (o emoji tinha sido omitido) |
+| [2128988125141889314](https://x.com/lucashrall/status/2128988125141889314) | «@grok , aqui» e sem o link da foto | «@grok, aqui» e o link `https://t.co/LrmOYrWK2z` (foto) |
+| [2128989103245144355](https://x.com/lucashrall/status/2128989103245144355) | «Nem às perguntas anteriores a esta @grok ? ...», sem o @ inicial | «@grok Nem às perguntas anteriores a esta @grok? ...» |
+| [2128995863859261520](https://x.com/lucashrall/status/2128995863859261520) | um só «@grok» no começo | «@grok @grok existe esta narrativa...» |
+| [2128988215818195000](https://x.com/grok/status/2128988215818195000) e [2128989218483388709](https://x.com/grok/status/2128989218483388709) | sem o prefixo «@lucashrall » | com o prefixo, como no X |
+
+## 6. Indicadores
+
+- **Estava:** os cartões somavam, ao total de itens da página, contagens diárias do perfil lidas em 04/12 (29/11 a 04/12), sem declarar a base.
+- **Ficou:** uma nota abaixo dos cartões declara que os indicadores se apoiam só nos itens transcritos na página, com o número calculado a partir do `dados.json` (2.318 itens, depois da incorporação da extensão; eram 466 na versão mesclada e 468 antes dela, com os dois posts incluídos).
+- **Contagens do perfil substituídas:** as contagens diárias do perfil (titular: 25, 79, 92, 100, 0 e 9 posts; @grok: 11, 19, 19, 29, 0 e 2, de 29/11 a 04/12) divergiam das da API do X. Com os itens da extensão, o dia por dia passa a ser: titular 71, 92, 96, 110, 0 e 9; @grok 42, 61, 51, 66, 0 e 2.
+
+## 7. Incorporação da extensão (02/11 a 04/12)
+
+- **Decisão:** do titular, em 06/12/2026.
+- **Entraram:** 1.850 itens novos (fonte `ext-1204`). Dos 1.860 registros da extensão, 10 já estavam na página e não foram duplicados.
+- **Reposts:** os 9 reposts do titular entram sem texto, porque o texto copiado de reposts está em `meta.fora`.
+- **Texto:** literal, como vem da API do X. Nos posts longos, vale o campo de post longo; o prefixo de resposta («@fulano ») é mantido. Os caracteres `&`, `<` e `>`, que a API devolve como entidades, voltam ao símbolo original.
+- **Menção e resposta:** menção é post do titular com `@grok` no texto. Respondida é a menção que recebeu reply direto do @grok na extensão. A espera é o tempo até esse reply.
+- **Fases:** pelas datas UTC. De 02/11 a 28/11, fase EXT; de 29/11 a 04/12, fase DEZ. A fase LAC (lacuna) passa a cobrir só 24/10 a 01/11, dias sem leitura.
+- **Não incorporado:** nada da extensão ficou fora, além do texto dos 9 reposts. O que `meta.fora` já excluía continua excluído.
