@@ -177,6 +177,7 @@
         <p class="nota"><a href="https://www.youtube.com/watch?v=hHbAFJE4Slo">Abrir no YouTube</a></p>
       </div>
       <div class="kpis" id="kpis" aria-label="Números-chave"></div>
+      <p class="nota" id="kpis-nota"></p>
     </section>
 
     <section id="ritmo" aria-labelledby="h-ritmo">
@@ -321,6 +322,8 @@
       ['Menções sem resposta', nf.format(sem.length), `de ${nf.format(men.length)} menções com texto (${Math.round(100*sem.length/men.length)}%)`]
     ];
     $('#kpis').innerHTML = kp.map(([k,v,d]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
+    const comTexto = I.filter(e => e.text).length;
+    $('#kpis-nota').textContent = `Os indicadores se apoiam só nos ${nf.format(I.length)} itens transcritos nesta página (${nf.format(L.length)} do titular e ${nf.format(G.length)} do @grok; ${nf.format(comTexto)} com texto, nos demais, o texto não está na fonte ou são reposts), exceto as contagens do perfil de 29/11 a 04/12 somadas nos dois primeiros cartões. O que ficou fora, listado em «Fontes e o que ficou fora», não entra nas contas.`;
 
     // ---- Ritmo
     const dias = new Map();
