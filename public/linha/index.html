@@ -177,11 +177,12 @@
         <p class="nota"><a href="https://www.youtube.com/watch?v=hHbAFJE4Slo">Abrir no YouTube</a></p>
       </div>
       <div class="kpis" id="kpis" aria-label="Números-chave"></div>
+      <p class="nota" id="kpis-nota"></p>
     </section>
 
     <section id="ritmo" aria-labelledby="h-ritmo">
       <h2 id="h-ritmo">Ritmo por dia</h2>
-      <p class="nota">Posts por dia (UTC, como as fases do dossiê), do titular e do @grok. A faixa tracejada de 04/11 a 28/11 é lacuna: a extensão do Experimento X para esse período ainda não chegou.</p>
+      <p class="nota">Posts por dia (UTC, como as fases do dossiê), do titular e do @grok. A faixa tracejada de 24/10 a 01/11 é lacuna: nenhuma das leituras cobre esses dias. De 02/11 a 04/12, os dados vêm da extensão do Experimento X (1.860 registros), incorporada por decisão do titular.</p>
       <div class="grafico" id="g-ritmo" role="img" aria-label="Gráfico de barras: posts por dia de 20/09 a 04/12/2026"></div>
       <div class="leg"><span style="--c: var(--paper)">@lucashrall</span><span style="--c: var(--grok)">@grok</span><span style="--c: var(--brass)">pico</span></div>
       <details class="tabela"><summary>Ver como tabela</summary><div class="rolagem" id="t-ritmo"></div></details>
@@ -309,25 +310,22 @@
     const med = lat.length ? lat[Math.floor(lat.length/2)] : null;
     const men = L.filter(e => e.mencao), sem = men.filter(e => !e.respondida);
     const prim = new Date(I[0].ts), ult = new Date(I[I.length-1].ts);
-    const noDia = (w, d) => I.filter(e => e.who === w && e.ts.slice(0,10) === d).length;
-    const extra = M.contagens_perfil || [];
-    const somaL = extra.reduce((a,c) => a + Math.max(0, c.lucashrall - noDia('lucashrall', c.dia)), 0);
-    const somaG = extra.reduce((a,c) => a + Math.max(0, c.grok - noDia('grok', c.dia)), 0);
     const kp = [
       ['Dias de fio', Math.floor((ult - prim)/86400000), `de ${prim.toLocaleDateString('pt-BR', BRT)} a ${ult.toLocaleDateString('pt-BR', BRT)}`],
-      ['Posts do titular', nf.format(L.length + somaL), `${nf.format(L.length)} com texto aqui; ${nf.format(somaL)} só contados (29/11–04/12)`],
-      ['Respostas do @grok', nf.format(G.length + somaG), `${nf.format(G.length)} com texto aqui; ${nf.format(somaG)} só contadas`],
+      ['Posts do titular', nf.format(L.length), `${nf.format(L.filter(e => e.text).length)} com texto transcrito`],
+      ['Respostas do @grok', nf.format(G.length), `${nf.format(G.filter(e => e.text).length)} com texto transcrito`],
       ['Tempo de resposta', med != null ? fDur(med) : '—', `mediana de ${nf.format(lat.length)} replies com alvo identificado`],
       ['Menções sem resposta', nf.format(sem.length), `de ${nf.format(men.length)} menções com texto (${Math.round(100*sem.length/men.length)}%)`]
     ];
     $('#kpis').innerHTML = kp.map(([k,v,d]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
+    const comTexto = I.filter(e => e.text).length;
+    $('#kpis-nota').textContent = `Os indicadores se apoiam só nos ${nf.format(I.length)} itens transcritos nesta página (${nf.format(L.length)} do titular e ${nf.format(G.length)} do @grok; ${nf.format(comTexto)} com texto, e nos demais o texto não está na fonte ou são reposts). Não entram nas contas o que ficou fora, listado em «Fontes e o que ficou fora», nem os dias de lacuna.`;
 
     // ---- Ritmo
     const dias = new Map();
     const d0 = new Date('2026-09-20T12:00:00Z'), d1 = new Date('2026-12-04T12:00:00Z');
     for (let d = new Date(d0); d <= d1; d.setUTCDate(d.getUTCDate()+1)) dias.set(d.toISOString().slice(0,10), { l: 0, g: 0, fonte: 'dossie' });
-    I.forEach(e => { if (e.fonte === 'perfil-0412') return; const k = dia(e.ts); const o = dias.get(k); if (o) o[e.who === 'grok' ? 'g' : 'l']++; });
-    (M.contagens_perfil || []).forEach(c => { const o = dias.get(c.dia); if (o) { o.l = c.lucashrall; o.g = c.grok; o.fonte = 'perfil'; } });
+    I.forEach(e => { const k = dia(e.ts); const o = dias.get(k); if (o) o[e.who === 'grok' ? 'g' : 'l']++; });
     const lac = fases.get('LAC');
     for (const [k,o] of dias) if (k >= lac.de && k <= lac.ate) o.fonte = 'lacuna';
     const ks = [...dias.keys()], W = 960, H = 240, pl = 34, pb = 34, pt = 22, bw = (W - pl - 6) / ks.length;
@@ -339,7 +337,7 @@
     M.fases.forEach((f, i) => {
       const a = ks.indexOf(f.de) >= 0 ? f.de : ks[0], b = ks.indexOf(f.ate) >= 0 ? f.ate : ks[ks.length-1];
       const x = xi(a), w = xi(b) - x + bw;
-      if (f.id === 'LAC') svg += `<rect x="${x}" y="${pt}" width="${w}" height="${H-pb-pt}" fill="url(#hach)"/><text x="${x + w/2}" y="${H/2}" text-anchor="middle" style="fill:var(--brass)">lacuna · ext-1204 pendente</text>`;
+      if (f.id === 'LAC') svg += `<rect x="${x}" y="${pt}" width="${w}" height="${H-pb-pt}" fill="url(#hach)"/><text x="${x + w/2}" y="${H/2}" text-anchor="middle" style="fill:var(--brass)">lacuna · sem leitura</text>`;
       else if (i % 2 === 0) svg += `<rect x="${x}" y="${pt}" width="${w}" height="${H-pb-pt}" fill="var(--soft)"/>`;
       if (w >= 22 && f.id !== 'LAC') svg += `<text x="${x + 2}" y="${pt - 8}">${f.id}</text>`;
     });
@@ -352,8 +350,8 @@
     const topo = [...dias.entries()].sort((a,b) => (b[1].l+b[1].g) - (a[1].l+a[1].g))[0];
     svg += `<text x="${xi(topo[0]) + bw/2}" y="${esc_y(topo[1].l+topo[1].g) - 4}" text-anchor="middle" style="fill:var(--brass)">${topo[1].l+topo[1].g}</text></svg>`;
     $('#g-ritmo').innerHTML = svg;
-    $('#g-ritmo').setAttribute('aria-label', `Posts por dia. Pico em ${topo[0].split('-').reverse().slice(0,2).join('/')}, com ${topo[1].l + topo[1].g} posts somados. De 04/11 a 28/11, sem dados.`);
-    $('#t-ritmo').innerHTML = `<table><caption class="sr">Posts por dia</caption><thead><tr><th>Dia</th><th class="n">@lucashrall</th><th class="n">@grok</th><th>Fonte</th></tr></thead><tbody>${[...dias.entries()].filter(([,o]) => o.l || o.g || o.fonte !== 'lacuna').map(([k,o]) => `<tr><td class="mono">${k.split('-').reverse().join('/')}</td><td class="n">${o.fonte==='lacuna'?'—':o.l}</td><td class="n">${o.fonte==='lacuna'?'—':o.g}</td><td>${o.fonte==='perfil'?'contagem do perfil':o.fonte==='lacuna'?'lacuna':'dossiê'}</td></tr>`).join('')}</tbody></table>`;
+    $('#g-ritmo').setAttribute('aria-label', `Posts por dia. Pico em ${topo[0].split('-').reverse().slice(0,2).join('/')}, com ${topo[1].l + topo[1].g} posts somados. De 24/10 a 01/11, sem dados.`);
+    $('#t-ritmo').innerHTML = `<table><caption class="sr">Posts por dia</caption><thead><tr><th>Dia</th><th class="n">@lucashrall</th><th class="n">@grok</th><th>Fonte</th></tr></thead><tbody>${[...dias.entries()].filter(([,o]) => o.l || o.g || o.fonte !== 'lacuna').map(([k,o]) => `<tr><td class="mono">${k.split('-').reverse().join('/')}</td><td class="n">${o.fonte==='lacuna'?'—':o.l}</td><td class="n">${o.fonte==='lacuna'?'—':o.g}</td><td>${o.fonte==='lacuna'?'lacuna':'itens desta página'}</td></tr>`).join('')}</tbody></table>`;
 
     // ---- Latência
     const faixas = [['até 30 s',30],['30 s–1 min',60],['1–5 min',300],['5–30 min',1800],['30 min–2 h',7200],['mais de 2 h',Infinity]];
@@ -409,7 +407,7 @@
     filtrar();
 
     // ---- Fontes
-    $('#l-fontes').innerHTML = M.fontes.map(f => `<li><strong>${esc(f.nome)}</strong> — ${esc(f.cobre)}. <span class="mono">${esc(f.onde)}</span>${f.sha256 ? ` · SHA-256 <span class="mono">${esc(f.sha256)}</span>` : ''}</li>`).join('');
+    $('#l-fontes').innerHTML = M.fontes.map(f => `<li><strong>${esc(f.nome)}</strong> — ${esc(f.cobre)}. <span class="mono">${f.url ? `<a href="${esc(f.url)}">${esc(f.onde)}</a>` : esc(f.onde)}</span>${f.sha256 ? ` · SHA-256 <span class="mono">${esc(f.sha256)}</span>` : ''}</li>`).join('');
     $('#l-fora').innerHTML = M.fora.map(f => `<li>${esc(f)}</li>`).join('');
   }
 })();
