@@ -2,6 +2,12 @@ name = "no-corte"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
 
+# Domínio próprio do Experimento X. No deploy, a Cloudflare cria o DNS
+# (a zona iniciativa-via.com está na mesma conta).
+routes = [
+  { pattern = "experimentox.iniciativa-via.com", custom_domain = true }
+]
+
 [assets]
 directory = "./public"
 binding = "ASSETS"
