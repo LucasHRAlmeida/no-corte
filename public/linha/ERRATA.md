@@ -56,3 +56,17 @@ Incluídos, com o texto literal e o horário UTC:
 - **Menção e resposta:** menção é post do titular com `@grok` no texto. Respondida é a menção que recebeu reply direto do @grok na extensão. A espera é o tempo até esse reply.
 - **Fases:** pelas datas UTC. De 02/11 a 28/11, fase EXT; de 29/11 a 04/12, fase DEZ. A fase LAC (lacuna) passa a cobrir só 24/10 a 01/11, dias sem leitura.
 - **Não incorporado:** nada da extensão ficou fora, além do texto dos 9 reposts. O que `meta.fora` já excluía continua excluído.
+
+## 8. Incorporação da extensão (04/12 a 12/12), registrada em 12/12/2026
+
+- **Pedido:** despacho do Chefe de gabinete de 12/12/2026, 15:26 BRT; dossiê do Experimento X entregue às 15:40 BRT. A incorporação foi feita pela Forja, só com o que vem do dossiê. Publicar continua dependendo do «sobe» do titular.
+- **Recorte:** até 12/12/2026, 14:20 BRT (17:20 UTC). Começa no primeiro item depois de 2128995863859261520 (04/12, 23:32:23 UTC).
+- **Fonte:** `ext-1212`, o arquivo JSON do dossiê (`linha-x-lucashrall-2026-12-05_a_2026-12-12.json`), `sha256` `6a1e43854b8de2a3892d11d5eef47146e5b55e79d0ee754c1b8d9c5d31386234`, lido ao vivo em 12/12/2026, 15:34 BRT.
+- **Entraram:** 752 itens novos, de 2.318 para 3.070 na página: 471 do titular, 280 replies do @grok ligados a eles e 1 reply do @grok de 04/12, 23:32:58 UTC ([2128996011037098169](https://x.com/grok/status/2128996011037098169)). Esse último responde ao post [2128995863859261520](https://x.com/lucashrall/status/2128995863859261520), que já estava na página; entra só como reply, com espera de 35 s e sem texto, porque o dossiê não traz o texto. O post 2128995863859261520 permanece como estava.
+- **Reposts:** 1 repost do titular, sem texto, como na seção 7.
+- **Texto:** literal do campo de texto do dossiê, com o link `t.co` mantido. O campo com os links expandidos não foi usado. Nenhum post do titular veio com o campo de post longo; nas respostas do @grok, o texto já vem integral.
+- **Menção e resposta:** os mesmos critérios da seção 7. Os itens do titular que não mencionam `@grok` não levam `mencao` nem `respondida`.
+- **Fases:** o dossiê traz `fase` nula, e a fase dos dias novos é decisão do titular. Os itens entram com `"fase":null`.
+- **Ordem:** os itens foram ordenados por horário UTC (e, em empate, pelo número do post), porque o dossiê trazia replies do @grok fora da ordem do horário.
+- **Não incorporado:** itens retidos como pendentes do «sobe» do titular ficaram fora do repositório. As 7 exclusões de `meta.fora` continuam valendo e não foram alteradas.
+- **Página:** só as datas fixas que marcam o fim da série (descrição, cabeçalho, rótulo do gráfico e o fim do gráfico por dia) passaram a 12/12. O cartão «Agora» e o texto corrido continuam como estavam.
