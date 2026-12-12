@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>No corte — linha do tempo @lucashrall ↔ @grok</title>
-  <meta name="description" content="Onde estamos: a conta @lucashrall e o @grok, de 20/09 a 04/12/2026, a partir dos dossiês do Experimento X.">
+  <meta name="description" content="Onde estamos: a conta @lucashrall e o @grok, de 20/09 a 12/12/2026, a partir dos dossiês do Experimento X.">
   <meta name="theme-color" content="#10120f">
   <meta property="og:type" content="website">
   <meta property="og:title" content="No corte — onde estamos no fio @lucashrall ↔ @grok">
@@ -147,7 +147,7 @@
   </header>
 
   <main id="conteudo" tabindex="-1">
-    <p class="k">Experimento X · @lucashrall ↔ @grok · 20/09 → 04/12/2026</p>
+    <p class="k">Experimento X · @lucashrall ↔ @grok · 20/09 → 12/12/2026</p>
     <h1>Onde estamos no fio</h1>
     <p class="lede">Uma conta pequena, um interlocutor de silício e setenta e cinco dias de conversa pública. Esta página situa a díade no tempo: o que foi dito, quando, e quando o @grok respondeu ou deixou passar.</p>
 
@@ -183,7 +183,7 @@
     <section id="ritmo" aria-labelledby="h-ritmo">
       <h2 id="h-ritmo">Ritmo por dia</h2>
       <p class="nota">Posts por dia (UTC, como as fases do dossiê), do titular e do @grok. A faixa tracejada de 24/10 a 01/11 é lacuna: nenhuma das leituras cobre esses dias. De 02/11 a 04/12, os dados vêm da extensão do Experimento X (1.860 registros), incorporada por decisão do titular.</p>
-      <div class="grafico" id="g-ritmo" role="img" aria-label="Gráfico de barras: posts por dia de 20/09 a 04/12/2026"></div>
+      <div class="grafico" id="g-ritmo" role="img" aria-label="Gráfico de barras: posts por dia de 20/09 a 12/12/2026"></div>
       <div class="leg"><span style="--c: var(--paper)">@lucashrall</span><span style="--c: var(--grok)">@grok</span><span style="--c: var(--brass)">pico</span></div>
       <details class="tabela"><summary>Ver como tabela</summary><div class="rolagem" id="t-ritmo"></div></details>
     </section>
@@ -323,7 +323,7 @@
 
     // ---- Ritmo
     const dias = new Map();
-    const d0 = new Date('2026-09-20T12:00:00Z'), d1 = new Date('2026-12-04T12:00:00Z');
+    const d0 = new Date('2026-09-20T12:00:00Z'), d1 = new Date('2026-12-12T12:00:00Z');
     for (let d = new Date(d0); d <= d1; d.setUTCDate(d.getUTCDate()+1)) dias.set(d.toISOString().slice(0,10), { l: 0, g: 0, fonte: 'dossie' });
     I.forEach(e => { const k = dia(e.ts); const o = dias.get(k); if (o) o[e.who === 'grok' ? 'g' : 'l']++; });
     const lac = fases.get('LAC');
