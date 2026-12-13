@@ -14,6 +14,10 @@ Estado: a arquitetura curricular tem doze unidades e há três aulas piloto. Rev
 
 [`public/linha/`](public/linha/) situa a conversa pública entre a conta @lucashrall e o @grok de 20/09 a 04/12/2026: ritmo por dia, tempo de resposta do @grok, menções sem resposta, camadas por fase e o texto literal dos posts, com link para o X. Os dados vêm dos dossiês do Experimento X (`public/linha/dados.json`). O que ficou fora, por decisão do titular, está listado na própria página.
 
+### Trocar o post fixado
+
+O bloco «Fixado no perfil» de `/linha/` lê `public/linha/fixado.json`. Para trocar, edite esse arquivo (conta, `post_id`, `desde`, título, citação e `tipo`) e faça o merge na `main`; a página muda no deploy seguinte. Com `tipo: "youtube"` e `video_id`, toca o vídeo; com `tipo: "x"`, carrega o embed oficial do post só depois do clique (e `imagem`, se houver, serve de capa). O X não segue o perfil sozinho: a página mostra o que está no arquivo até ele ser editado.
+
 ## A origem: a operação espacial da Starlink
 
 A operação espacial da Starlink, em duas figuras. Código puro: um HTML, sem framework, sem build, sem coleta.
