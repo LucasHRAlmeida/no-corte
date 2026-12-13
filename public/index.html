@@ -9,6 +9,9 @@
   <meta property="og:title" content="No corte — a operação espacial da Starlink">
   <meta property="og:description" content="Não é um teto de pontos fixos. É uma casca fina, perto, que se move inteira — e que foi desenhada para cair.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://experimentox.iniciativa-via.com/capa/banana-og.jpg">
+  <meta property="og:image:alt" content="Banana colada com fita adesiva cinza numa superfície branca. Homenagem a Comedian (2019), de Maurizio Cattelan.">
+  <meta name="twitter:card" content="summary_large_image">
   <style>
     :root {
       --ink: #10120f;
@@ -32,6 +35,10 @@
     button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
     button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
     ::selection { background: color-mix(in srgb, var(--brass) 35%, transparent); color: var(--paper); }
+    .capa { margin: 0 0 2.5rem; }
+    .capa img { display: block; width: 100%; height: auto; }
+    .capa figcaption { margin-top: .5rem; font-family: var(--mono); font-size: .72rem; line-height: 1.5; color: var(--mute); }
+    .capa figcaption a { color: inherit; }
     .wrap { max-width: 36rem; margin: 0 auto; padding: 3rem 1.25rem 7rem; }
     .kicker {
       display: flex; align-items: center; gap: 0.5rem;
@@ -76,6 +83,10 @@
 </head>
 <body>
   <main class="wrap">
+    <figure class="capa">
+      <img src="capa/banana.jpg" width="2240" height="2138" alt="Banana colada com fita adesiva cinza, em diagonal, numa superfície branca. Homenagem a Comedian (2019), de Maurizio Cattelan.">
+      <figcaption>Homenagem a <i>Comedian</i> (2019), de Maurizio Cattelan. Foto: <a href="https://commons.wikimedia.org/wiki/File:Banana_duct_taped_to_fridge_as_a_reminder_to_eat_less_meat.jpg">Jane023 / Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.pt_BR">CC0</a>.</figcaption>
+    </figure>
     <p class="kicker"><span class="mark" aria-hidden="true"></span>Starlink · operação espacial</p>
     <h1>No corte</h1>
     <p class="lede">Não é um teto de pontos fixos. É uma casca fina, perto, que se move inteira — e que foi desenhada para cair.</p>
