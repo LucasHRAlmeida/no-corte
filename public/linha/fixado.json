@@ -1,12 +1,12 @@
 {
   "_como_trocar": "Para trocar o post fixado: edite este arquivo e faça o deploy (merge na main). tipo 'youtube' pede video_id; tipo 'x' carrega o embed oficial do post só com clique. desde = data em que foi fixado no perfil (dd/mm).",
   "conta": "lucashrall",
-  "post_id": "2116424488799674533",
-  "desde": "31/10",
-  "titulo": "Automação e Renda Básica Universal",
-  "citacao": "esta é a infraestrutura que merece ser debatida antes de irresponsáveis apostarem entre si — envolvendo a civilização (e seu commons)",
-  "tipo": "youtube",
-  "video_id": "hHbAFJE4Slo",
+  "post_id": "2132048974810869844",
+  "desde": "13/12",
+  "titulo": "Diário do Grokinho",
+  "citacao": "",
+  "tipo": "x",
+  "video_id": "",
   "imagem": "",
   "imagem_alt": ""
 }
