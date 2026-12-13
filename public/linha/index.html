@@ -8,8 +8,9 @@
   <meta name="theme-color" content="#10120f">
   <meta property="og:type" content="website">
   <meta property="og:title" content="No corte — onde estamos no fio @lucashrall ↔ @grok">
-  <meta property="og:description" content="Setenta e cinco dias de conversa pública com o @grok: o que foi dito, quando, e quando ele respondeu ou deixou passar.">
-  <meta property="og:image" content="https://i.ytimg.com/vi/hHbAFJE4Slo/hqdefault.jpg">
+  <meta property="og:description" content="Oitenta e três dias de conversa pública com o @grok: o que foi dito, quando, e quando ele respondeu ou deixou passar.">
+  <meta property="og:image" content="https://experimentox.iniciativa-via.com/capa/banana-og.jpg">
+  <meta property="og:image:alt" content="Banana colada com fita adesiva cinza, em diagonal, numa superfície branca.">
   <meta name="twitter:card" content="summary_large_image">
   <style>
     :root {
@@ -120,6 +121,8 @@
     .video { margin-top: 1.25rem; }
     .video .quadro { position: relative; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); overflow: hidden; }
     .video .quadro img, .video .quadro iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+    .video .quadro.x { aspect-ratio: auto; background: none; border: 0; overflow: visible; }
+    .video .quadro.x iframe { position: static; height: auto; }
     .video .tocar { position: absolute; inset: 0; width: 100%; height: 100%; display: grid; place-items: center; background: linear-gradient(transparent 40%, rgba(0,0,0,.65)); border: 0; cursor: pointer; color: #ebe4d6; }
     .video .tocar span { font-family: var(--mono); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; border: 1px solid currentColor; padding: .6rem 1rem; background: rgba(16,18,15,.7); }
     .video .tocar:hover span, .video .tocar:focus-visible span { color: #e2b15a; }
@@ -149,7 +152,7 @@
   <main id="conteudo" tabindex="-1">
     <p class="k">Experimento X · @lucashrall ↔ @grok · 20/09 → 12/12/2026</p>
     <h1>Onde estamos no fio</h1>
-    <p class="lede">Uma conta pequena, um interlocutor de silício e setenta e cinco dias de conversa pública. Esta página situa a díade no tempo: o que foi dito, quando, e quando o @grok respondeu ou deixou passar.</p>
+    <p class="lede">Uma conta pequena, um interlocutor de silício e oitenta e três dias de conversa pública. Esta página situa a díade no tempo: o que foi dito, quando, e quando o @grok respondeu ou deixou passar.</p>
 
     <section id="agora" aria-labelledby="h-agora">
       <h2 id="h-agora">Agora</h2>
@@ -166,15 +169,15 @@
           <p class="nota">Horários em Brasília (UTC−3); o UTC aparece ao passar o cursor ou focar.</p>
         </div>
       </div>
-      <div class="video" id="fixado">
-        <p class="k">Fixado no perfil desde 31/10 · <a href="https://x.com/lucashrall/status/2116424488799674533">post no X</a></p>
-        <h3 style="margin-top:.4rem">Automação e Renda Básica Universal</h3>
-        <p class="nota">«esta é a infraestrutura que merece ser debatida antes de irresponsáveis apostarem entre si — envolvendo a civilização (e seu commons)»</p>
+      <div class="video" id="fixado" hidden>
+        <p class="k">Fixado no perfil desde <span id="fx-desde"></span> · <a id="fx-post" href="https://x.com/lucashrall">post no X</a></p>
+        <h3 style="margin-top:.4rem" id="fx-titulo"></h3>
+        <p class="nota" id="fx-cit"></p>
         <div class="quadro">
-          <img src="https://i.ytimg.com/vi/hHbAFJE4Slo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
-          <button class="tocar" type="button" id="tocar" aria-label="Tocar o vídeo Automação e Renda Básica Universal (carrega o YouTube)"><span>▶ Tocar · carrega o YouTube</span></button>
+          <img id="fx-img" src="" alt="" loading="lazy" width="480" height="360">
+          <button class="tocar" type="button" id="tocar"><span id="fx-rot"></span></button>
         </div>
-        <p class="nota"><a href="https://www.youtube.com/watch?v=hHbAFJE4Slo">Abrir no YouTube</a></p>
+        <p class="nota"><a id="fx-abrir" href="#"></a></p>
       </div>
       <div class="kpis" id="kpis" aria-label="Números-chave"></div>
       <p class="nota" id="kpis-nota"></p>
@@ -235,7 +238,7 @@
   </main>
 
   <footer>
-    <p>Iniciativa VIA · Vida Integrada e Autônoma. Página estática, sem coleta própria; o vídeo só carrega o YouTube quando tocado. Dados em <a href="dados.json">dados.json</a>. Gerada em <span id="gerado"></span>.</p>
+    <p>Iniciativa VIA · Vida Integrada e Autônoma. Página estática, sem coleta própria; o post fixado só carrega o YouTube ou o X quando tocado. Dados em <a href="dados.json">dados.json</a>. Gerada em <span id="gerado"></span>.</p>
   </footer>
 
 <script>
@@ -260,11 +263,38 @@
     try { localStorage.setItem('nocorte-tema', raiz.dataset.tema); } catch (_) {}
   });
 
-  $('#tocar').addEventListener('click', () => {
-    const q = $('#fixado .quadro');
-    q.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/hHbAFJE4Slo?autoplay=1" title="Automação e Renda Básica Universal" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-    q.querySelector('iframe').focus();
-  });
+  // post fixado: dados em fixado.json, para a troca ser um arquivo só
+  fetch('fixado.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(F => {
+    const num = v => /^\d{1,25}$/.test(String(v || ''));
+    if (!num(F.post_id) || !/^[A-Za-z0-9_]{1,15}$/.test(F.conta || '')) return;
+    const yt = F.tipo === 'youtube' && /^[\w-]{11}$/.test(F.video_id || '');
+    const url = `https://x.com/${F.conta}/status/${F.post_id}`;
+    $('#fx-desde').textContent = F.desde || '';
+    $('#fx-post').href = url;
+    $('#fx-titulo').textContent = F.titulo || '';
+    $('#fx-cit').textContent = F.citacao ? `«${F.citacao}»` : '';
+    const img = $('#fx-img');
+    if (yt) img.src = `https://i.ytimg.com/vi/${F.video_id}/hqdefault.jpg`;
+    else if (/^(\/(?!\/)|https:\/\/(?![^/]*(twimg\.com|x\.com|twitter\.com)[/:]))/.test(F.imagem || '')) { img.src = F.imagem; img.alt = F.imagem_alt || ''; }
+    else img.remove();
+    $('#fx-rot').textContent = yt ? '▶ Tocar · carrega o YouTube' : 'Ver o post · carrega o X';
+    $('#tocar').setAttribute('aria-label', yt ? `Tocar o vídeo ${F.titulo || ''} (carrega o YouTube)` : 'Ver o post fixado (carrega o X)');
+    $('#fx-abrir').href = yt ? `https://www.youtube.com/watch?v=${F.video_id}` : url;
+    $('#fx-abrir').textContent = yt ? 'Abrir no YouTube' : 'Abrir no X';
+    $('#fixado').hidden = false;
+    $('#tocar').addEventListener('click', () => {
+      const q = $('#fixado .quadro');
+      if (yt) {
+        q.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${F.video_id}?autoplay=1" title="${esc(F.titulo)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+        q.querySelector('iframe').focus();
+        return;
+      }
+      // embed oficial de post único do X: só depois do clique; timeline e lista não carregam deslogado
+      q.classList.add('x');
+      q.innerHTML = `<blockquote class="twitter-tweet" data-dnt="true" data-lang="pt"><a href="${url}">${esc(F.titulo || 'Post fixado')}</a></blockquote>`;
+      const s = document.createElement('script'); s.src = 'https://platform.twitter.com/widgets.js'; s.async = true; q.appendChild(s);
+    });
+  }).catch(() => {});
   // nav atual
   const secs = [...document.querySelectorAll('main section')];
   const navs = [...document.querySelectorAll('nav a')];
