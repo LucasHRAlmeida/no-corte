@@ -9,7 +9,8 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="No corte — onde estamos no fio @lucashrall ↔ @grok">
   <meta property="og:description" content="Oitenta e três dias de conversa pública com o @grok: o que foi dito, quando, e quando ele respondeu ou deixou passar.">
-  <meta property="og:image" content="https://i.ytimg.com/vi/hHbAFJE4Slo/hqdefault.jpg">
+  <meta property="og:image" content="https://experimentox.iniciativa-via.com/capa/banana-og.jpg">
+  <meta property="og:image:alt" content="Banana colada com fita adesiva cinza, em diagonal, numa superfície branca.">
   <meta name="twitter:card" content="summary_large_image">
   <style>
     :root {
@@ -274,7 +275,7 @@
     $('#fx-cit').textContent = F.citacao ? `«${F.citacao}»` : '';
     const img = $('#fx-img');
     if (yt) img.src = `https://i.ytimg.com/vi/${F.video_id}/hqdefault.jpg`;
-    else if (/^https:\/\//.test(F.imagem || '')) { img.src = F.imagem; img.alt = F.imagem_alt || ''; }
+    else if (/^(\/(?!\/)|https:\/\/(?![^/]*(twimg\.com|x\.com|twitter\.com)[/:]))/.test(F.imagem || '')) { img.src = F.imagem; img.alt = F.imagem_alt || ''; }
     else img.remove();
     $('#fx-rot').textContent = yt ? '▶ Tocar · carrega o YouTube' : 'Ver o post · carrega o X';
     $('#tocar').setAttribute('aria-label', yt ? `Tocar o vídeo ${F.titulo || ''} (carrega o YouTube)` : 'Ver o post fixado (carrega o X)');
