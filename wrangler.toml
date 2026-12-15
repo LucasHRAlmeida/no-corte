@@ -9,3 +9,13 @@ compatibility_date = "2026-11-01"
 [assets]
 directory = "./public"
 binding = "ASSETS"
+
+# Logs no Workers ligados no painel em 14/12/2026 (~21h25 BRT), por ordem do
+# titular ("Liga"), para comparar as views do post fixado no X com os acessos
+# ao worker. Este bloco mantém o deploy pelo GitHub em sincronia com o painel:
+# sem ele, o próximo deploy desligaria os logs.
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+invocation_logs = true
+persist = true
