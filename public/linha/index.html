@@ -118,6 +118,7 @@
     .esq { background: linear-gradient(90deg, var(--soft) 25%, color-mix(in srgb, var(--paper) 12%, transparent) 50%, var(--soft) 75%); background-size: 200% 100%; animation: brilho 1.4s infinite; height: 1rem; margin: .6rem 0; }
     @keyframes brilho { to { background-position: -200% 0; } }
     @media (prefers-reduced-motion: reduce) { .esq { animation: none; } html { scroll-behavior: auto; } }
+    .continua { margin: 1.1rem 0 0; font-size: 1.1rem; }
     .video { margin-top: 1.25rem; }
     .video .quadro { position: relative; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); overflow: hidden; }
     .video .quadro img, .video .quadro iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
@@ -176,6 +177,7 @@
           <p class="nota">Horários em Brasília (UTC−3); o UTC aparece ao passar o cursor ou focar.</p>
         </div>
       </div>
+      <p class="continua"><a href="https://x.com/lucashrall/with_replies">Continuar no X a partir daqui</a></p>
       <div class="video" id="fixado" hidden>
         <p class="k">Fixado no perfil desde <span id="fx-desde"></span> · <a id="fx-post" href="https://x.com/lucashrall">post no X</a></p>
         <h3 style="margin-top:.4rem" id="fx-titulo"></h3>
