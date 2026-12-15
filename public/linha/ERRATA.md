@@ -74,7 +74,7 @@ Incluídos, com o texto literal e o horário UTC:
 
 ## 9. Incorporação da extensão (12/12 a 14/12), preparada em 14/12/2026
 
-- **Pedido:** do titular, em 14/12/2026, à noite. Publicar depende do «sobe» do titular.
+- **Pedido:** do titular, em 14/12/2026, à noite. Publicada em 15/12/2026, com o «sobe» do titular.
 - **Recorte:** do primeiro post depois de 2131801483687379144 (12/12, 17:20:55 UTC) até 2132611493405380938 (14/12, 22:59:36 UTC).
 - **Fonte:** `ext-1412`, leitura ao vivo da busca do X em 14/12/2026, entre 23:34 e 23:39 BRT. Esta leitura foi feita na tela, não pela API.
 - **Entraram:** 190 itens novos, de 3.091 para 3.281 na página: 110 do titular e 80 replies do @grok. Nenhum item anterior foi alterado.
