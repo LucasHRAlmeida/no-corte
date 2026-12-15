@@ -71,3 +71,18 @@ Incluídos, com o texto literal e o horário UTC:
 - **Incorporação posterior, em 12/12/2026:** os 13 posts do titular que tinham ficado retidos como pendentes do «sobe» e os 8 replies do @grok ligados a eles entraram na linha, por ordem do titular de 12/12/2026, 17:15 BRT: «o post no X nasceu publico. ele DEVE ser integral, ou seria a própria antítese do que propõe». Com isso, a linha fica integral no recorte. O texto do titular entra como veio, sem censura. O texto dos 8 replies do @grok vem do próprio dossiê (lista de replies dentro desses 13 itens), porque a tabela de replies do @grok traz só os identificadores. Esses 8 replies não estavam na lista de itens do dossiê.
 - **Não alterado:** as 7 exclusões de `meta.fora` continuam valendo e não foram alteradas.
 - **Página:** só as datas fixas que marcam o fim da série (descrição, cabeçalho, rótulo do gráfico e o fim do gráfico por dia) passaram a 12/12. O cartão «Agora» e o texto corrido continuam como estavam.
+
+## 9. Incorporação da extensão (12/12 a 14/12), preparada em 14/12/2026
+
+- **Pedido:** do titular, em 14/12/2026, à noite. Publicar depende do «sobe» do titular.
+- **Recorte:** do primeiro post depois de 2131801483687379144 (12/12, 17:20:55 UTC) até 2132611493405380938 (14/12, 22:59:36 UTC).
+- **Fonte:** `ext-1412`, leitura ao vivo da busca do X em 14/12/2026, entre 23:34 e 23:39 BRT. Esta leitura foi feita na tela, não pela API.
+- **Entraram:** 190 itens novos, de 3.091 para 3.281 na página: 110 do titular e 80 replies do @grok. Nenhum item anterior foi alterado.
+- **Conferência:** no trecho que já estava publicado (12/12, 03:25 a 17:20 UTC), a mesma leitura encontrou os mesmos 25 posts do titular e 20 replies do @grok.
+- **Texto:** literal, como aparece no X. O X esconde na tela o prefixo automático das respostas («@fulano »); por isso ele não está no texto destes itens, e o destinatário fica no campo `kind`. Links de foto do fim do post também não aparecem na tela e não constam. O texto de posts citados não entra.
+- **Sem texto:** 5 posts do titular só têm imagem ou cartão; entram sem texto, com o link, e não contam como menção.
+- **Horário:** calculado a partir do número do post. O mesmo cálculo reproduz o horário dos 3.091 itens anteriores, com diferença de no máximo 1 segundo.
+- **Menção e resposta:** 97 menções, 80 respondidas. Conta como menção o post que traz `@grok` no texto ou que responde a ele. A ligação entre reply e post foi feita pelo horário (o post mais próximo antes do reply, com ao menos 10 segundos); 7 foram abertas e conferidas na própria conversa, entre elas os casos em que o horário sozinho não decidia.
+- **Impressões:** não foram lidas.
+- **Reposts:** 1 repost do titular (post 2132083123026530507, de @Pontifex_pt) não entrou, porque o horário do repost não aparece.
+- **Página:** o cartão «Agora» passou de 04/12 para a noite de 14/12; os posts de 04/12 continuam na linha. As datas do fim da série passaram a 14/12, e o rodapé ganhou o link para esta errata.
