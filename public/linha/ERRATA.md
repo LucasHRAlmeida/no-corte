@@ -85,4 +85,4 @@ Incluídos, com o texto literal e o horário UTC:
 - **Menção e resposta:** 97 menções, 80 respondidas. Conta como menção o post que traz `@grok` no texto ou que responde a ele. A ligação entre reply e post foi feita pelo horário (o post mais próximo antes do reply, com ao menos 10 segundos); 7 foram abertas e conferidas na própria conversa, entre elas os casos em que o horário sozinho não decidia.
 - **Impressões:** não foram lidas.
 - **Reposts:** 1 repost do titular (post 2132083123026530507, de @Pontifex_pt) não entrou, porque o horário do repost não aparece.
-- **Página:** o cartão «Agora» passou de 04/12 para a noite de 14/12; os posts de 04/12 continuam na linha. As datas do fim da série passaram a 14/12, e o rodapé ganhou o link para esta errata.
+- **Página:** a seção «Agora» passou a se chamar «Até aqui», porque a página não acompanha o X ao vivo. Ela mostra o último trecho lido, calculado a partir do `dados.json`, e a data da última leitura. Os posts de 04/12 continuam na linha. As datas do fim da série também passam a vir dos dados. O rodapé ganhou as três camadas e o link para esta errata.

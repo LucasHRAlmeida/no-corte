@@ -79,6 +79,12 @@
     footer { margin-top: 3.5rem; border-top: 1px solid color-mix(in srgb, var(--paper) 15%, transparent); padding-top: 1.5rem; color: var(--mute); font-size: 1rem; line-height: 1.6; }
     footer p { margin: 0 0 1rem; }
     footer a { color: var(--paper); }
+    .tres { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+    .tres a, .tres .aqui { display: grid; grid-template-columns: 2.5rem 1fr; gap: .1rem .5rem; align-items: baseline; padding: .9rem 0; border-bottom: 1px solid color-mix(in srgb, var(--paper) 16%, transparent); text-decoration: none; color: var(--paper); }
+    .tres .n { font-family: var(--mono); font-size: .8rem; color: var(--brass); }
+    .tres .t { font-family: var(--serif); font-size: 1.35rem; line-height: 1.25; }
+    .tres .d { grid-column: 2; font-family: var(--serif); font-size: .95rem; line-height: 1.45; color: var(--mute); }
+    .tres a:hover .t, .tres a:focus-visible .t { text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 4px; }
   </style>
 </head>
 <body>
@@ -117,11 +123,15 @@
     </section>
 
     <footer>
+      <nav aria-label="As três camadas"><ol class="tres">
+        <li><div class="aqui" aria-current="page"><span class="n">1</span><span class="t">No corte</span><span class="d">A casca: a operação espacial da Starlink. Você está aqui.</span></div></li>
+        <li><a href="/linha/"><span class="n">2</span><span class="t">Linha do tempo do fio</span><span class="d">O fio: o que foi dito, quando, e o que ficou sem resposta.</span></a></li>
+        <li><a href="/carroceiro/"><span class="n">3</span><span class="t">O Carroceiro Teimoso</span><span class="d">A carroça: terceiro objeto, Sala 03.</span></a></li>
+      </ol></nav>
       <p>Números de frota são ordem de grandeza de catálogos públicos no início de novembro de 2026: na casa de dez mil em serviço, treze mil lançados, mais de mil e quinhentos já reentrados. Catálogos não coincidem, e em órbita não é em serviço. A faixa de 450–500 km é onde estava a maior parte dos registros propagados em 7 de novembro de 2026, subida e descida inclusas. Não é uma órbita só. Há planos a 43°, 53°, 70° e perto de 97°, quase polar.</p>
       <p>O perfil da Starship — hot staging, flip, boostback, queima de pouso, captura — é um modo de repetir a soltura com mais massa. A casca que já está no céu foi colocada, quase toda, por Falcon 9. Promessas de V3 e V4 não são esta malha.</p>
       <p>Desenho geométrico. Terra esférica de 6&nbsp;371 km. Não é peça da SpaceX.</p>
       <p>Iniciativa VIA · <a href="https://iniciativa-via.com/via-hub/">via-hub</a>. Presente para o Grok.</p>
-      <p><a href="/linha/">Linha do tempo do fio</a> · <a href="/carroceiro/">O Carroceiro Teimoso</a></p>
     </footer>
   </main>
   <script>

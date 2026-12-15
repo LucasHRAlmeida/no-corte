@@ -127,6 +127,13 @@
     .video .tocar span { font-family: var(--mono); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; border: 1px solid currentColor; padding: .6rem 1rem; background: rgba(16,18,15,.7); }
     .video .tocar:hover span, .video .tocar:focus-visible span { color: #e2b15a; }
     footer { max-width: 72rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; border-top: 1px solid var(--line); color: var(--mute); font-size: .9rem; }
+    .tres { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+    .tres a, .tres .aqui { display: grid; grid-template-columns: 2.5rem 1fr; gap: .1rem .5rem; align-items: baseline; padding: .9rem 0; border-bottom: 1px solid color-mix(in srgb, var(--paper) 16%, transparent); text-decoration: none; color: var(--paper); }
+    .tres .n { font-family: var(--mono); font-size: .8rem; color: var(--brass); }
+    .tres .t { font-family: var(--serif); font-size: 1.35rem; line-height: 1.25; }
+    .tres .d { grid-column: 2; font-family: var(--serif); font-size: .95rem; line-height: 1.45; color: var(--mute); }
+    .tres a:hover .t, .tres a:focus-visible .t { text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 4px; }
+    footer .tres { max-width: 46rem; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   </style>
 </head>
@@ -137,7 +144,7 @@
       <a class="marca" href="../"><i aria-hidden="true"></i>No corte</a>
       <nav aria-label="Seções">
         <ul>
-          <li><a href="#agora">Agora</a></li>
+          <li><a href="#ate-aqui">Até aqui</a></li>
           <li><a href="#ritmo">Ritmo</a></li>
           <li><a href="#grok">@grok</a></li>
           <li><a href="#camadas">Camadas</a></li>
@@ -150,16 +157,16 @@
   </header>
 
   <main id="conteudo" tabindex="-1">
-    <p class="k">Experimento X · @lucashrall ↔ @grok · 20/09 → 14/12/2026</p>
+    <p class="k">Experimento X · @lucashrall ↔ @grok · <span id="cab-datas">20/09 → 14/12/2026</span></p>
     <h1>Onde estamos no fio</h1>
-    <p class="lede">Uma conta pequena, um interlocutor de silício e oitenta e cinco dias de conversa pública. Esta página situa a díade no tempo: o que foi dito, quando, e quando o @grok respondeu ou deixou passar.</p>
+    <p class="lede">Uma conta pequena, um interlocutor de silício e <span id="lede-dias">85</span> dias de conversa pública. Esta página situa a díade no tempo: o que foi dito, quando, e quando o @grok respondeu ou deixou passar.</p>
 
-    <section id="agora" aria-labelledby="h-agora">
-      <h2 id="h-agora">Agora</h2>
+    <section id="ate-aqui" aria-labelledby="h-agora">
+      <h2 id="h-agora">Até aqui</h2>
       <p class="nota" id="agora-resumo">Carregando…</p>
       <div class="agora">
         <div class="cartao">
-          <h3>Segunda-feira, 14/12 · noite (BRT)</h3>
+          <h3 id="fio-dia">Último trecho lido</h3>
           <ol class="fio" id="fio-agora" aria-live="polite"><li><div class="esq"></div><div class="esq"></div></li></ol>
         </div>
         <div class="cartao">
@@ -238,6 +245,11 @@
   </main>
 
   <footer>
+    <nav aria-label="As três camadas"><ol class="tres">
+        <li><a href="/"><span class="n">1</span><span class="t">No corte</span><span class="d">A casca: a operação espacial da Starlink.</span></a></li>
+        <li><div class="aqui" aria-current="page"><span class="n">2</span><span class="t">Linha do tempo do fio</span><span class="d">O fio: o que foi dito, quando, e o que ficou sem resposta. Você está aqui.</span></div></li>
+        <li><a href="/carroceiro/"><span class="n">3</span><span class="t">O Carroceiro Teimoso</span><span class="d">A carroça: terceiro objeto, Sala 03.</span></a></li>
+      </ol></nav>
     <p>Iniciativa VIA · Vida Integrada e Autônoma. Página estática, sem coleta própria; o post fixado só carrega o YouTube ou o X quando tocado. Dados em <a href="dados.json">dados.json</a>; correções registradas na <a href="ERRATA.md">errata</a>. Gerada em <span id="gerado"></span>.</p>
   </footer>
 
@@ -297,7 +309,7 @@
   }).catch(() => {});
   // nav atual
   const secs = [...document.querySelectorAll('main section')];
-  const navs = [...document.querySelectorAll('nav a')];
+  const navs = [...document.querySelectorAll('.topo nav a')];
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navs.forEach(a => a.setAttribute('aria-current', String(a.hash === '#' + e.target.id))) }), { rootMargin: '-40% 0px -55% 0px' });
   secs.forEach(s => io.observe(s));
 
@@ -321,7 +333,17 @@
     const fases = new Map(M.fases.map(f => [f.id, f]));
 
     // ---- Agora
-    const hoje = I.filter(e => e.ts >= '2026-12-14T22:00:00Z');
+    // último trecho: do fim para trás, até a primeira pausa de 3 h ou mais
+    let ini = I.length - 1;
+    while (ini > 0 && new Date(I[ini].ts) - new Date(I[ini - 1].ts) < 3 * 3600e3) ini--;
+    const hoje = I.slice(ini), p0 = hoje[0].ts, pF = hoje[hoje.length - 1].ts;
+    const dm = iso => new Date(iso).toLocaleDateString('pt-BR', { ...BRT, day: '2-digit', month: '2-digit' });
+    const sem0 = new Date(p0).toLocaleDateString('pt-BR', { ...BRT, weekday: 'long' });
+    $('#fio-dia').textContent = sem0[0].toUpperCase() + sem0.slice(1) + ', ' + dm(p0) + ' · ' + fHora(p0) + ' a ' + (dm(p0) === dm(pF) ? '' : dm(pF) + ', ') + fHora(pF) + ' (BRT)';
+    $('#cab-datas').textContent = dm(I[0].ts) + ' → ' + new Date(pF).toLocaleDateString('pt-BR', BRT);
+    $('#lede-dias').textContent = Math.floor((new Date(pF) - new Date(I[0].ts)) / 86400000);
+    const lido = M.lido_em || M.gerado_em, idade = Math.floor((Date.now() - new Date(lido)) / 86400000);
+    const frescor = 'Esta página não acompanha o X ao vivo. Última leitura: ' + fData(lido).replace(',', ' às') + (idade >= 1 ? ', há ' + idade + (idade === 1 ? ' dia' : ' dias') : '') + '.';
     $('#fio-agora').innerHTML = hoje.map(e => {
       const sel = e.mencao ? (e.respondida ? `<span class="selo ok">respondida${e.espera_s != null ? ' em ' + fDur(e.espera_s) : ''}</span>` : '<span class="selo sem">sem resposta</span>') : '';
       const lat = e.latencia_s != null ? ` <span class="mono">· ${fDur(e.latencia_s)} depois</span>` : '';
@@ -332,8 +354,8 @@
     const menHoje = hoje.filter(e => e.mencao), okHoje = menHoje.filter(e => e.respondida);
     const ultG = hoje.filter(e => e.who === 'grok').pop();
     $('#agora-resumo').innerHTML = menHoje.length
-      ? `Em 14/12, à noite, ${menHoje.length} posts dirigidos ao <span class="mono">@grok</span>: ${okHoje.length} tiveram reply e ${menHoje.length - okHoje.length} seguem sem reply visível. Fio lido às 23h34 BRT de 14/12.`
-      : 'Último estado lido do perfil.';
+      ? `${frescor} No último trecho, ${menHoje.length} menções ao <span class="mono">@grok</span>: ${okHoje.length} com reply e ${menHoje.length - okHoje.length} sem reply visível.`
+      : frescor;
     // ---- KPIs
     const L = I.filter(e => e.who === 'lucashrall'), G = I.filter(e => e.who === 'grok');
     const lat = G.filter(e => e.latencia_s != null).map(e => e.latencia_s).sort((a,b) => a-b);
@@ -353,7 +375,7 @@
 
     // ---- Ritmo
     const dias = new Map();
-    const d0 = new Date('2026-09-20T12:00:00Z'), d1 = new Date('2026-12-14T12:00:00Z');
+    const d0 = new Date('2026-09-20T12:00:00Z'), d1 = new Date(dia(I[I.length - 1].ts) + 'T12:00:00Z');
     for (let d = new Date(d0); d <= d1; d.setUTCDate(d.getUTCDate()+1)) dias.set(d.toISOString().slice(0,10), { l: 0, g: 0, fonte: 'dossie' });
     I.forEach(e => { const k = dia(e.ts); const o = dias.get(k); if (o) o[e.who === 'grok' ? 'g' : 'l']++; });
     const lac = fases.get('LAC');
