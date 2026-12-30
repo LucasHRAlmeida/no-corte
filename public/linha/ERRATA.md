@@ -97,3 +97,9 @@ Incluídos, com o texto literal e o horário UTC:
 - **Divergência declarada:** o dossiê declara 122 itens (76 do titular e 46 do @grok), mas a numeração do PDF recebido começa em #8. Os itens #1 a #7 não constam do arquivo e não foram inventados nem completados por memória.
 - **Por que não em `dados.json.itens`:** a captura só expôs autor, dia e texto, sem hora, ID ou métricas. O esquema de `dados.json` exige `id` e `ts` por item e alimenta latência, menções e links para o X; fabricar esses campos falsificaria a linha. A camada capturada preserva o verbatim datado por dia até uma coleta com ID/hora permitir a incorporação plena.
 - **Lacunas:** sem captura em 17, 28 e 29/12/2026; cada dia é a primeira tela da busca, não o dia inteiro; itens com «Show more» truncados; mídia não transcrita; ordem intra-dia aproximada. Nada anterior foi alterado.
+
+## 30/12/2026 — correção de leitura, números e datas
+
+- **Estava:** o cabeçalho contava 101 dias até 30/12, mas «Última leitura» dizia 14/12, o último trecho era o de 14/12, os números-chave paravam em 85 dias e 3.281 itens, o ritmo terminava em 14/12 e o cartão social dizia 85 dias.
+- **Ficou:** última leitura capturada em 30/12/2026, separada da última leitura completa com hora e ID (14/12, 23:38 BRT); último dia capturado exibido em «Até aqui»; números-chave somando as duas camadas — 101 dias, 2.201 posts do titular, 1.195 respostas do @grok, 3.396 itens, 3.357 com texto; tempo de resposta e menções sem resposta declarados na base até 14/12, por falta de hora/ID nos capturados; ritmo estendido a 30/12 com 17, 28 e 29/12 como sem captura; contagem da linha declarada como itens com link até 14/12.
+- **Não inventado:** hora, ID, link, latência ou menção dos capturados. As lacunas da extensão seguem declaradas.
