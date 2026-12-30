@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>No corte — linha do tempo @lucashrall ↔ @grok</title>
-  <meta name="description" content="Onde estamos: a conta @lucashrall e o @grok, de 20/09 a 14/12/2026, a partir dos dossiês do Experimento X.">
+  <meta name="description" content="Onde estamos: a conta @lucashrall e o @grok, de 20/09 a 30/12/2026, a partir dos dossiês do Experimento X.">
   <meta name="theme-color" content="#10120f">
   <meta property="og:type" content="website">
   <meta property="og:title" content="No corte — onde estamos no fio @lucashrall ↔ @grok">
@@ -150,6 +150,7 @@
           <li><a href="#grok">@grok</a></li>
           <li><a href="#camadas">Camadas</a></li>
           <li><a href="#linha">Linha</a></li>
+          <li><a href="#capturados">15–30/12</a></li>
           <li><a href="#fontes">Fontes</a></li>
         </ul>
       </nav>
@@ -158,9 +159,10 @@
   </header>
 
   <main id="conteudo" tabindex="-1">
-    <p class="k">Experimento X · @lucashrall ↔ @grok · <span id="cab-datas">20/09 → 14/12/2026</span></p>
+    <p class="k">Experimento X · @lucashrall ↔ @grok · <span id="cab-datas">20/09 → 30/12/2026</span></p>
     <h1>Onde estamos no fio</h1>
-    <p class="lede">Uma conta pequena, um interlocutor de silício e <span id="lede-dias">85</span> dias de conversa pública. Esta página situa a díade no tempo: o que foi dito, quando, e quando o @grok respondeu ou deixou passar.</p>
+    <p class="lede">Uma conta pequena, um interlocutor de silício e <span id="lede-dias">101</span> dias de conversa pública. Esta página situa a díade no tempo: o que foi dito, quando, e quando o @grok respondeu ou deixou passar.</p>
+    <p class="nota">Página ligada ao fio: <a href="https://experimentox.iniciativa-via.com/parsimony/">Parsimony — The Weaker Claim</a>.</p>
 
     <section id="ate-aqui" aria-labelledby="h-agora">
       <h2 id="h-agora">Até aqui</h2>
@@ -195,7 +197,7 @@
     <section id="ritmo" aria-labelledby="h-ritmo">
       <h2 id="h-ritmo">Ritmo por dia</h2>
       <p class="nota">Posts por dia (UTC, como as fases do dossiê), do titular e do @grok. A faixa tracejada de 24/10 a 01/11 é lacuna: nenhuma das leituras cobre esses dias. De 02/11 a 04/12, os dados vêm da extensão do Experimento X (1.860 registros), incorporada por decisão do titular; de 04/12 a 14/12, das duas extensões seguintes, listadas em «Fontes».</p>
-      <div class="grafico" id="g-ritmo" role="img" aria-label="Gráfico de barras: posts por dia de 20/09 a 14/12/2026"></div>
+      <div class="grafico" id="g-ritmo" role="img" aria-label="Gráfico de barras: posts por dia de 20/09 a 30/12/2026"></div>
       <div class="leg"><span style="--c: var(--paper)">@lucashrall</span><span style="--c: var(--grok)">@grok</span><span style="--c: var(--brass)">pico</span></div>
       <details class="tabela"><summary>Ver como tabela</summary><div class="rolagem" id="t-ritmo"></div></details>
     </section>
@@ -237,6 +239,12 @@
       <div class="estado"><button class="btn" type="button" id="mais" hidden>Mostrar mais 50</button></div>
     </section>
 
+    <section id="capturados" aria-labelledby="h-capturados">
+      <h2 id="h-capturados">Capturados de 15 a 30/12/2026</h2>
+      <p class="nota" id="capturados-nota">Carregando a extensão ext-3012…</p>
+      <ol class="lista" id="lista-capturados"></ol>
+    </section>
+
     <section id="fontes" aria-labelledby="h-fontes">
       <h2 id="h-fontes">Fontes e o que ficou fora</h2>
       <div class="duas">
@@ -252,7 +260,7 @@
         <li><div class="aqui" aria-current="page"><span class="n">2</span><span class="t">Linha do tempo do fio</span><span class="d">O fio: o que foi dito, quando, e o que ficou sem resposta. Você está aqui.</span></div></li>
         <li><a href="/carroceiro/"><span class="n">3</span><span class="t">O Carroceiro Teimoso</span><span class="d">A carroça: terceiro objeto, Sala 03.</span></a></li>
       </ol></nav>
-    <p>Iniciativa VIA · Vida Integrada e Autônoma. Página estática, sem coleta própria; o post fixado só carrega o YouTube ou o X quando tocado. Dados em <a href="dados.json">dados.json</a>; correções registradas na <a href="ERRATA.md">errata</a>. Gerada em <span id="gerado"></span>.</p>
+    <p>Iniciativa VIA · Vida Integrada e Autônoma. Página estática, sem coleta própria; o post fixado só carrega o YouTube ou o X quando tocado. Dados em <a href="dados.json">dados.json</a> e na camada capturada <a href="ext-3012.json">ext-3012.json</a>; correções registradas na <a href="ERRATA.md">errata</a>. Gerada em <span id="gerado"></span>.</p>
   </footer>
 
 <script>
@@ -323,12 +331,13 @@
   }
 
   function carregar() {
-    fetch('dados.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(montar).catch(falhou);
+    const ler = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    Promise.all([ler('dados.json'), ler('ext-3012.json').catch(() => null)]).then(([D, E]) => montar(D, E)).catch(falhou);
   }
   $('#lista').innerHTML = '<li><div class="esq"></div><div class="esq"></div><div class="esq"></div></li>';
   carregar();
 
-  function montar(D) {
+  function montar(D, E) {
     const I = D.itens, M = D.meta;
     $('#gerado').textContent = utc(M.gerado_em);
     const byId = new Map(I.map(e => [e.id, e]));
@@ -460,9 +469,23 @@
     $('#limpar').addEventListener('click', () => { $('#filtros').reset(); lim = 50; filtrar(); $('#f-q').focus(); });
     filtrar();
 
+    // ---- Capturados 15–30/12 (camada datada por dia, sem id/ts fabricados)
+    if (E && Array.isArray(E.itens)) {
+      const cL = E.itens.filter(e => e.who === 'lucashrall').length, cG = E.itens.length - cL;
+      $('#cab-datas').textContent = '20/09 → 30/12/2026';
+      $('#lede-dias').textContent = '101';
+      $('#capturados-nota').innerHTML = `${nf.format(E.itens.length)} itens extraíveis do dossiê (${nf.format(cL)} do titular e ${nf.format(cG)} do @grok), numerados de #8 a #122. O dossiê declara 122 itens; #1 a #7 não constam do PDF recebido e não foram inventados. Sem hora, ID ou métricas por item, esta camada fica fora das contas de latência e de menções acima. Sem captura em 17, 28 e 29/12; cada dia é a primeira tela da busca, não o dia inteiro. <a href="https://experimentox.iniciativa-via.com/parsimony/">Parsimony — The Weaker Claim</a>.`;
+      $('#lista-capturados').innerHTML = E.itens.map(e => `<li class="item ${e.who === 'grok' ? 'g' : ''}"><div class="quando"><time datetime="${esc(e.dia)}">${esc(e.dia.split('-').reverse().join('/'))}</time><br>#${esc(e.n)} · <span class="quem">@${esc(e.who)}</span></div><div><p class="t">${esc(e.text)}</p><div class="meta">fonte ext-3012 · sem hora/ID na captura</div></div></li>`).join('');
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>Extensão 15/12 → 30/12 (dossiê de capturas)</strong> — ${nf.format(E.itens.length)} itens extraíveis de 122 declarados; lacunas em 17, 28 e 29/12 e itens #1 a #7 ausentes do PDF. <span class="mono"><a href="ext-3012.json">ext-3012.json</a></span> · SHA-256 do dossiê <span class="mono">${esc(E.meta.dossie_sha256)}</span>`;
+      $('#l-fontes').appendChild(li);
+    } else {
+      $('#capturados-nota').textContent = 'A extensão ext-3012 não carregou; a linha até 14/12 segue acima.';
+    }
+
     // ---- Fontes
-    $('#l-fontes').innerHTML = M.fontes.map(f => `<li><strong>${esc(f.nome)}</strong> — ${esc(f.cobre)}. <span class="mono">${f.url ? `<a href="${esc(f.url)}">${esc(f.onde)}</a>` : esc(f.onde)}</span>${f.sha256 ? ` · SHA-256 <span class="mono">${esc(f.sha256)}</span>` : ''}</li>`).join('');
-    $('#l-fora').innerHTML = M.fora.map(f => `<li>${esc(f)}</li>`).join('');
+    const fontesCapturados = $('#l-fontes').innerHTML; $('#l-fontes').innerHTML = M.fontes.map(f => `<li><strong>${esc(f.nome)}</strong> — ${esc(f.cobre)}. <span class="mono">${f.url ? `<a href="${esc(f.url)}">${esc(f.onde)}</a>` : esc(f.onde)}</span>${f.sha256 ? ` · SHA-256 <span class="mono">${esc(f.sha256)}</span>` : ''}</li>`).join('');
+    $('#l-fontes').innerHTML += fontesCapturados; $('#l-fora').innerHTML = M.fora.map(f => `<li>${esc(f)}</li>`).join('');
   }
 })();
 </script>
