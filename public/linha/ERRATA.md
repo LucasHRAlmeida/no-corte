@@ -86,3 +86,14 @@ Incluídos, com o texto literal e o horário UTC:
 - **Impressões:** não foram lidas.
 - **Reposts:** 1 repost do titular (post 2132083123026530507, de @Pontifex_pt) não entrou, porque o horário do repost não aparece.
 - **Página:** a seção «Agora» passou a se chamar «Até aqui», porque a página não acompanha o X ao vivo. Ela mostra o último trecho lido, calculado a partir do `dados.json`, e a data da última leitura. Os posts de 04/12 continuam na linha. As datas do fim da série também passam a vir dos dados. O rodapé ganhou as três camadas e o link para esta errata. No fim de «Até aqui», um link leva ao perfil no X, para os posts depois da última leitura.
+
+
+## 30/12/2026 — extensão capturada de 15 a 30/12
+
+- **Pedido:** do titular, em 30/12/2026: atualizar a linha com o dossiê de 15 a 30/12, inserir a página `/parsimony` como link e atualizar a contagem de dias. Sem merge nem deploy sem o «sobe» do titular.
+- **Contagem:** 101 dias decorridos de 20/09 a 30/12/2026 (102 contando os dois extremos).
+- **Parsimony:** link para https://experimentox.iniciativa-via.com/parsimony/ no cabeçalho da linha e na seção capturada.
+- **O que entrou:** camada `public/linha/ext-3012.json`, renderizada na seção «Capturados de 15 a 30/12/2026», com os itens extraíveis do dossiê (SHA-256 `15ab3983c18aacab7b35b542b40cd27ea9ff38b8a9bf1cb510c7ceda7c3659d7`), numerados de #8 a #122: 115 itens, 72 do titular e 43 do @grok.
+- **Divergência declarada:** o dossiê declara 122 itens (76 do titular e 46 do @grok), mas a numeração do PDF recebido começa em #8. Os itens #1 a #7 não constam do arquivo e não foram inventados nem completados por memória.
+- **Por que não em `dados.json.itens`:** a captura só expôs autor, dia e texto, sem hora, ID ou métricas. O esquema de `dados.json` exige `id` e `ts` por item e alimenta latência, menções e links para o X; fabricar esses campos falsificaria a linha. A camada capturada preserva o verbatim datado por dia até uma coleta com ID/hora permitir a incorporação plena.
+- **Lacunas:** sem captura em 17, 28 e 29/12/2026; cada dia é a primeira tela da busca, não o dia inteiro; itens com «Show more» truncados; mídia não transcrita; ordem intra-dia aproximada. Nada anterior foi alterado.
