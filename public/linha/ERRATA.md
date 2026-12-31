@@ -103,3 +103,9 @@ Incluídos, com o texto literal e o horário UTC:
 - **Estava:** o cabeçalho contava 101 dias até 30/12, mas «Última leitura» dizia 14/12, o último trecho era o de 14/12, os números-chave paravam em 85 dias e 3.281 itens, o ritmo terminava em 14/12 e o cartão social dizia 85 dias.
 - **Ficou:** última leitura capturada em 30/12/2026, separada da última leitura completa com hora e ID (14/12, 23:38 BRT); último dia capturado exibido em «Até aqui»; números-chave somando as duas camadas — 101 dias, 2.201 posts do titular, 1.195 respostas do @grok, 3.396 itens, 3.357 com texto; tempo de resposta e menções sem resposta declarados na base até 14/12, por falta de hora/ID nos capturados; ritmo estendido a 30/12 com 17, 28 e 29/12 como sem captura; contagem da linha declarada como itens com link até 14/12.
 - **Não inventado:** hora, ID, link, latência ou menção dos capturados. As lacunas da extensão seguem declaradas.
+
+## 31/12/2026 — IDs, horas e links recuperados dos capturados
+
+- **Pedido:** do titular, em 31/12/2026: completar a extensão 15–30/12 com os registros buscados no X, no modelo existente.
+- **O que entrou:** coleta manual no X, dia a dia (`from:lucashrall grok`), casada por dia e trecho com os itens da camada `ext-3012`. 51 dos 72 itens do titular ganharam `id`, `ts` (hora derivada do snowflake ID) e link direto para o post; a seção «Capturados» e o «Até aqui» exibem hora e link onde recuperados.
+- **Lacunas que seguem:** 64 itens sem ID/hora/link (21 do titular sem casamento confiante e os 43 do @grok, cujos IDs não foram coletados); sem captura em 17, 28 e 29/12; itens #1 a #7 ausentes do PDF; busca manual pode omitir itens. Nada foi inventado.
