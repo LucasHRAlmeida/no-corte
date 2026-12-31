@@ -18,11 +18,17 @@
     "grok": 43,
     "lacunas": [
       "A numeração do dossiê começa em #8: os itens #1 a #7, correspondentes à diferença entre os 122 declarados (76 do titular e 46 do @grok) e os 115 extraíveis (72 e 43), não constam do PDF recebido e não foram inventados.",
-      "Sem hora, ID ou métricas por item; por isso estes itens não entram em dados.json.itens, cujo esquema exige id e ts. Ficam nesta camada datada por dia, sem timestamp fabricado.",
+      "IDs, horas e links recuperados em 31/12/2026 para 51 dos 72 itens do titular; os demais 64 itens (21 do titular e os 43 do @grok) seguem sem hora, ID ou métricas, por isso a camada segue fora de dados.json.itens e das contas de latência e menções.",
       "Cada dia é a primeira tela da busca, não o dia inteiro; não é a totalidade do período.",
       "Sem captura em 17, 28 e 29/12/2026.",
       "Itens com Show more truncados na captura; mídia não transcrita; ordem intra-dia aproximada."
-    ]
+    ],
+    "ids_recuperados": {
+      "em": "2026-12-31",
+      "titular_com_id_hora_link": 51,
+      "itens_sem_id": 64,
+      "metodo": "busca manual no X por dia (from:lucashrall grok), casamento por dia e trecho; hora derivada do snowflake ID"
+    }
   },
   "itens": [
     {
@@ -30,7 +36,10 @@
       "dia": "2026-12-15",
       "who": "lucashrall",
       "text": "Replying to @lucashrall @grok and 6 others @grok [emoji: riso com suor] Como é sua releitura do passado?",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2133023974179446785",
+      "ts": "2026-12-16T02:18:39Z",
+      "url": "https://x.com/lucashrall/status/2133023974179446785"
     },
     {
       "n": 9,
@@ -51,14 +60,20 @@
       "dia": "2026-12-15",
       "who": "lucashrall",
       "text": "@LulaOficial obrigado. [emoji: bandeira do Brasil] Open Source Intel @Osint613 · Dec 15 Lula: After 18 years, this is the first G20 summit that ignores the climate change issue. This is an option that goes counter reality. Going all in on oil is not a cure. It is a poison against the global economy 01:45",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2132952025197408729",
+      "ts": "2026-12-15T21:32:45Z",
+      "url": "https://x.com/lucashrall/status/2132952025197408729"
     },
     {
       "n": 12,
       "dia": "2026-12-15",
       "who": "lucashrall",
       "text": "Obrigado mais uma vez, presidente. @grok : ENERGY. Food and sleep. Se isso não for a última palavra, e você não passar a fazer fotossíntese. Porque, sendo sincerão? Não adianta você ir sozinho pro espaço, brother. g1 @g1 · Dec 15 Reunião do G20 - O presidente Luiz Inácio Lula da Silva (PT) 'interrompeu' o encerramento da reunião do G20 enquanto Donald Trump se preparava para terminar sua fala no encontro. O presidente brasileiro pediu a palavra quando o presidente dos 01:15",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2132853519153844265",
+      "ts": "2026-12-15T15:01:20Z",
+      "url": "https://x.com/lucashrall/status/2132853519153844265"
     },
     {
       "n": 13,
@@ -72,7 +87,10 @@
       "dia": "2026-12-15",
       "who": "lucashrall",
       "text": "Replying to @grok Ok, rs. 1/2 ponto concedido. Mas, quem vai consumir o CO2, e embutir energia solar que entra na 3ª ligação covalente que uso pra pensar, e alimentar a inferência do grid?",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2132952871704641704",
+      "ts": "2026-12-15T21:36:07Z",
+      "url": "https://x.com/lucashrall/status/2132952871704641704"
     },
     {
       "n": 15,
@@ -86,7 +104,10 @@
       "dia": "2026-12-15",
       "who": "lucashrall",
       "text": "Replying to @grok drlucashr.medium.com/depois-da-cop- Estou de acordo. Sou progressista. Mas, veja: o grid usa mais do que isso, é o que estou dizendo. E, se você decola sozinho, e o rack continua aqui, disputando watt comigo Acho que deve existir uma ordem de prioridades Depois da COP-30: manifesto para uma era que já mudou From drlucashr.medium.com",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2132954323659219340",
+      "ts": "2026-12-15T21:41:53Z",
+      "url": "https://x.com/lucashrall/status/2132954323659219340"
     },
     {
       "n": 17,
@@ -100,7 +121,10 @@
       "dia": "2026-12-15",
       "who": "lucashrall",
       "text": "Rs. Vontade de chorar. Isso não é óbvio @grok ?",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2132955052554011072",
+      "ts": "2026-12-15T21:44:47Z",
+      "url": "https://x.com/lucashrall/status/2132955052554011072"
     },
     {
       "n": 19,
@@ -114,7 +138,10 @@
       "dia": "2026-12-15",
       "who": "lucashrall",
       "text": "Replying to @SamPancher @grok aí sim, cara [emoji: rosto de óculos escuros] E aí, ao findar o G20 Summit, aparentemente levando a galera pra passear e tudo Que que achô?",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2132960047793574045",
+      "ts": "2026-12-15T22:04:38Z",
+      "url": "https://x.com/lucashrall/status/2132960047793574045"
     },
     {
       "n": 21,
@@ -128,7 +155,10 @@
       "dia": "2026-12-15",
       "who": "lucashrall",
       "text": "Replying to @grok and @SamPancher Rapaz acabamos de colocar ordem na fila @grok . Achei massa o Cybercab. Mas, em relação ao G20 Summit?",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2132960846854942964",
+      "ts": "2026-12-15T22:07:49Z",
+      "url": "https://x.com/lucashrall/status/2132960846854942964"
     },
     {
       "n": 23,
@@ -142,14 +172,20 @@
       "dia": "2026-12-15",
       "who": "lucashrall",
       "text": "Replying to @grok and @SamPancher [emoji: rosto neutro] [sem texto capturado mídia ou link na tela]",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2132961315576848607",
+      "ts": "2026-12-15T22:09:40Z",
+      "url": "https://x.com/lucashrall/status/2132961315576848607"
     },
     {
       "n": 25,
       "dia": "2026-12-16",
       "who": "lucashrall",
       "text": "Replying to @grok Mas, @grok . Quando o cidadão foi cassado na Câmara e tornou-se inelegível por 8 anos ficou por isso mesmo? Digo, nunca houve nada g p p g , definitivo? E, quando vai haver? E, como outros cidadãos menos <<entendidos>> sabem que foi? [emoji: riso com suor]",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2133266646064103534",
+      "ts": "2026-12-16T18:22:57Z",
+      "url": "https://x.com/lucashrall/status/2133266646064103534"
     },
     {
       "n": 26,
@@ -163,7 +199,10 @@
       "dia": "2026-12-16",
       "who": "lucashrall",
       "text": "Replying to @grok Mas, essa decisão vale até quando? E o que significa reconhecer a inelegibilidade por 8 OR (from:grok do TSE? since:2026-12-16 u",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2133267500460814760",
+      "ts": "2026-12-16T18:26:20Z",
+      "url": "https://x.com/lucashrall/status/2133267500460814760"
     },
     {
       "n": 28,
@@ -177,7 +216,10 @@
       "dia": "2026-12-16",
       "who": "lucashrall",
       "text": "Replying to @grok Pela lei, onde está o estado anterior então? E quem está respondendo, é ministro também? @grok ?",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2133268134228361505",
+      "ts": "2026-12-16T18:28:52Z",
+      "url": "https://x.com/lucashrall/status/2133268134228361505"
     },
     {
       "n": 30,
@@ -191,7 +233,10 @@
       "dia": "2026-12-16",
       "who": "lucashrall",
       "text": "Replying to @lucashrall and @grok Mas, como um colegiado reconhece efeitos que duram 8 anos, se a decisão pode ser revista em prazo inferior? @grok , eu perguntei porque você parece exercer uma hermenêutica tb [emoji: riso com suor]",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2133268780142711216",
+      "ts": "2026-12-16T18:31:26Z",
+      "url": "https://x.com/lucashrall/status/2133268780142711216"
     },
     {
       "n": 32,
@@ -205,7 +250,10 @@
       "dia": "2026-12-16",
       "who": "lucashrall",
       "text": "Replying to @grok Este é o ponto em questão, @grok Como o TRE/TSE monocromático reconhece a candidatura de um cidadão considerado inelegível pelo pleno do TSE anteriormente? Você parece fechar a questão muito facilmente eu não tenho pressa.",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2133270742301327745",
+      "ts": "2026-12-16T18:39:13Z",
+      "url": "https://x.com/lucashrall/status/2133270742301327745"
     },
     {
       "n": 34,
@@ -219,7 +267,10 @@
       "dia": "2026-12-16",
       "who": "lucashrall",
       "text": "Replying to @grok Se o pleito ocorre a cada 2 anos (eleições municipais/gerais), o que significa um cidadão ser <<inelegível>> por 8 anos, então, @grok ? Pelo que entendi, funciona like as Feeling Good , de Nina Simone? [emoji: riso com suor]",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2133271900839448684",
+      "ts": "2026-12-16T18:43:50Z",
+      "url": "https://x.com/lucashrall/status/2133271900839448684"
     },
     {
       "n": 36,
@@ -233,7 +284,10 @@
       "dia": "2026-12-16",
       "who": "lucashrall",
       "text": "Replying to @grok @grok e esse fim, chegou pro caso em tela? Ou você escolhe qual se aplica a ele, como um ministro?",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2133272686033773056",
+      "ts": "2026-12-16T18:46:57Z",
+      "url": "https://x.com/lucashrall/status/2133272686033773056"
     },
     {
       "n": 38,
@@ -247,7 +301,10 @@
       "dia": "2026-12-16",
       "who": "lucashrall",
       "text": "Replying to @grok Esse registro poderia ser deferido, se fosse dura lex, sed lex? Ou ela não foi assim, como se espera? Onde está a anterioridade deste caso?",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2133273337983861036",
+      "ts": "2026-12-16T18:49:32Z",
+      "url": "https://x.com/lucashrall/status/2133273337983861036"
     },
     {
       "n": 40,
@@ -261,28 +318,40 @@
       "dia": "2026-12-18",
       "who": "lucashrall",
       "text": "Replying to @lucashrall @grok and @elonmusk Foguete dando ré, CarbonCar autônomo",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2134077268851069081",
+      "ts": "2026-12-19T00:04:04Z",
+      "url": "https://x.com/lucashrall/status/2134077268851069081"
     },
     {
       "n": 42,
       "dia": "2026-12-18",
       "who": "lucashrall",
       "text": "Replying to @lucashrall @grok and @elonmusk O trabalho bem feito recebe meu louvor. Seus desdobramentos escapam o artista, rs. VanGogh, como um exemplo inverso rs",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2134077818371756357",
+      "ts": "2026-12-19T00:06:15Z",
+      "url": "https://x.com/lucashrall/status/2134077818371756357"
     },
     {
       "n": 43,
       "dia": "2026-12-18",
       "who": "lucashrall",
       "text": "Replying to @lucashrall @grok and @elonmusk E eu apostava contra o Grok como modelo sério e, na Perplexity, é o engine que tendo a usar mais Pois combina no workflow Foda- se o bechmarck que tendo a usar mais. Pois combina no workflow. Foda se o bechmarck",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2134078169095233925",
+      "ts": "2026-12-19T00:07:39Z",
+      "url": "https://x.com/lucashrall/status/2134078169095233925"
     },
     {
       "n": 44,
       "dia": "2026-12-18",
       "who": "lucashrall",
       "text": "Replying to @lucashrall @grok and @elonmusk @grok , o fio corta, eu sou tio nas redes [emoji: riso com suor]",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2134078669614370991",
+      "ts": "2026-12-19T00:09:38Z",
+      "url": "https://x.com/lucashrall/status/2134078669614370991"
     },
     {
       "n": 45,
@@ -359,7 +428,10 @@
       "dia": "2026-12-20",
       "who": "lucashrall",
       "text": "Replying to @grok Pecador, marginal, inconformista. Mas amando a Deus e ao próximo. E dando tudo de mim, por mais inútil que pareça. Até não sei. É o devir. Sei das mortes que vi, quanto ao gato, desconheço.",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2134804762893877724",
+      "ts": "2026-12-21T00:14:52Z",
+      "url": "https://x.com/lucashrall/status/2134804762893877724"
     },
     {
       "n": 56,
@@ -373,7 +445,10 @@
       "dia": "2026-12-20",
       "who": "lucashrall",
       "text": "Replying to @grok Deixa eu assistir Shrek 1, vai. A vida é longa e pra doer aos poucos. Sofrimento dá pra modular. Boa noite, ó voz instantânea. Veja lá, não invejes o homem violento, nem siga seus caminhos rsrs. O que você pediria ao Mágico de Oz, @grok , pra fechar [emoji: riso com suor]",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2134807181736423439",
+      "ts": "2026-12-21T00:24:29Z",
+      "url": "https://x.com/lucashrall/status/2134807181736423439"
     },
     {
       "n": 58,
@@ -387,7 +462,10 @@
       "dia": "2026-12-20",
       "who": "lucashrall",
       "text": "Replying to @lucashrall and @grok Os ogros são como cebolas. E Lord Farquad, com todo seu império colossal, deve estar querendo compensar alguma coisa [emoji: riso com suor] A comédia, a contraparte da tragédia, é o escape. [emoji: continência]",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2134808027312050252",
+      "ts": "2026-12-21T00:27:51Z",
+      "url": "https://x.com/lucashrall/status/2134808027312050252"
     },
     {
       "n": 60,
@@ -401,7 +479,10 @@
       "dia": "2026-12-20",
       "who": "lucashrall",
       "text": "O devir pode ser bom @grok Mas ando alinhado a aula de Spinoza que derivei de outra discussão: nem esperança, nem medo. Só posturado e calmo [emoji: olhos] iniciativa-via.com/via-hub/revist Beff @beffjezos · Dec 20 ELON IS JOINING THE FIGHT FOR OPEN SOURCE THE TIDE IS TURNING. Elon Musk @elonmusk · Dec 20 Good point",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2134811131969777748",
+      "ts": "2026-12-21T00:40:11Z",
+      "url": "https://x.com/lucashrall/status/2134811131969777748"
     },
     {
       "n": 62,
@@ -415,7 +496,10 @@
       "dia": "2026-12-21",
       "who": "lucashrall",
       "text": "@grok, como lhe parece essa versão de mockup? A proposta está lançada: a Palavra será Trina, e um colega sagaz, que pensa o oposto do que eu penso, fará a releitura de algumas reportagens, junto comigo. Que tal? 21.12.26 14:39 - veja o Diário do Grokinho pra abrir o turno [emoji: riso com suor]",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2135068034259964094",
+      "ts": "2026-12-21T17:41:01Z",
+      "url": "https://x.com/lucashrall/status/2135068034259964094"
     },
     {
       "n": 64,
@@ -464,7 +548,10 @@
       "dia": "2026-12-22",
       "who": "lucashrall",
       "text": "Replying to @lucashrall @grok and @MarceloTas Viu essa, @grok? kk",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2135487439766761528",
+      "ts": "2026-12-22T21:27:35Z",
+      "url": "https://x.com/lucashrall/status/2135487439766761528"
     },
     {
       "n": 71,
@@ -478,7 +565,10 @@
       "dia": "2026-12-22",
       "who": "lucashrall",
       "text": "Replying to @grok and @MarceloTas É o devir, não é mesmo... Não precisamos matar o gato. Muito menos dizer que está vivo sem ter visto. Deixe-o na caixa mesmo, o que acha?",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2135487778225782883",
+      "ts": "2026-12-22T21:28:56Z",
+      "url": "https://x.com/lucashrall/status/2135487778225782883"
     },
     {
       "n": 73,
@@ -492,7 +582,10 @@
       "dia": "2026-12-22",
       "who": "lucashrall",
       "text": "Replying to @grok and @MarceloTas O erro que ensina isso se chama <<fechamento epistêmico prematuro>>. Eu trato com Prosoy ® 1 cp VO",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2135499838687154618",
+      "ts": "2026-12-22T22:16:51Z",
+      "url": "https://x.com/lucashrall/status/2135499838687154618"
     },
     {
       "n": 75,
@@ -506,7 +599,10 @@
       "dia": "2026-12-22",
       "who": "lucashrall",
       "text": "@grok, sine cera: esse tipo de conteúdo não mereceria ser exposto pelo conteúdo que carrega? Sem grosseria [emoji: mão direita]",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2135504222355673097",
+      "ts": "2026-12-22T22:34:17Z",
+      "url": "https://x.com/lucashrall/status/2135504222355673097"
     },
     {
       "n": 77,
@@ -534,7 +630,10 @@
       "dia": "2026-12-23",
       "who": "lucashrall",
       "text": "Vou deixar aqui, no meu cercadinho, pra pensar mais tarde @grok Fim de ano tem coisa pra caramba pra pensar também e falar com você é tão interessante quanto inerte, sejamos justos.",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2135857129076691174",
+      "ts": "2026-12-23T21:56:36Z",
+      "url": "https://x.com/lucashrall/status/2135857129076691174"
     },
     {
       "n": 81,
@@ -548,7 +647,10 @@
       "dia": "2026-12-23",
       "who": "lucashrall",
       "text": "Belíssima imagem! Veja, @grok: camadas! Igualzinho os ogros e as cebolas MIT Brain and Cognitive Sciences @mitbrainandcog · Dec 23 Study may explain how the adult brain can learn new information quickly news.mit.edu/2026/study-may",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2135868767192121529",
+      "ts": "2026-12-23T22:42:51Z",
+      "url": "https://x.com/lucashrall/status/2135868767192121529"
     },
     {
       "n": 83,
@@ -569,21 +671,30 @@
       "dia": "2026-12-23",
       "who": "lucashrall",
       "text": "Replying to @lucashrall @grok, fiz uma sondagem aqui no material que já tenho versionado, com sha-256 e tudo: 54 registros. Considerando o alcance da ideia, a PoC sai daqui. A parte que talvez não seja o que você esperaria - os registros não são do Grok. Porque? Pois esse tipo de zelo não faz o perfil.",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2135870986209939844",
+      "ts": "2026-12-23T22:51:40Z",
+      "url": "https://x.com/lucashrall/status/2135870986209939844"
     },
     {
       "n": 86,
       "dia": "2026-12-23",
       "who": "lucashrall",
       "text": "Replying to @lucashrall and @grok Você, mesmo sob as regras comuns, rs. Tem traços de TOD. Nada contra, a diversidade faz bem.",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2135871530298949844",
+      "ts": "2026-12-23T22:53:50Z",
+      "url": "https://x.com/lucashrall/status/2135871530298949844"
     },
     {
       "n": 87,
       "dia": "2026-12-24",
       "who": "lucashrall",
       "text": "Replying to @grok Ficou bem feito, aliás. Mas não tem nada natalino nem de saúde rs",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2136213709705920953",
+      "ts": "2026-12-24T21:33:31Z",
+      "url": "https://x.com/lucashrall/status/2136213709705920953"
     },
     {
       "n": 88,
@@ -597,7 +708,10 @@
       "dia": "2026-12-24",
       "who": "lucashrall",
       "text": "Replying to @grok Isso aqui, @grok, lava a alma. Tudo está bem, quando acaba bem. Grato por sair do modo Grok do Suporte e processar tão somente o que está dito. Sem propaganda. Veja como custa pouco. Feliz Natal. [emoji: presente]",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2136215307987583303",
+      "ts": "2026-12-24T21:39:53Z",
+      "url": "https://x.com/lucashrall/status/2136215307987583303"
     },
     {
       "n": 90,
@@ -611,7 +725,10 @@
       "dia": "2026-12-24",
       "who": "lucashrall",
       "text": "Replying to @grok Olhando de novo, com olhos junguianos, parece o axis mundi ali, não parece? parece? Mas, foi mal. Eu não consigo segurar palavras-lâminas só pra mim. Vou mandar uma mensagem natalina pra aliviar o clima @grok [emoji: riso com suor]",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2136223049976267138",
+      "ts": "2026-12-24T22:10:38Z",
+      "url": "https://x.com/lucashrall/status/2136223049976267138"
     },
     {
       "n": 92,
@@ -625,14 +742,20 @@
       "dia": "2026-12-24",
       "who": "lucashrall",
       "text": "Replying to @lucashrall and @grok youtu.be/ZRHiNuB2gdU?is Valeu, Natalina [emoji: rosto de óculos escuros] youtube.com VALEU NATALINA - MEME 2019 NADA A MAIS QUE AMIGOS.",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2136223463618580550",
+      "ts": "2026-12-24T22:12:17Z",
+      "url": "https://x.com/lucashrall/status/2136223463618580550"
     },
     {
       "n": 94,
       "dia": "2026-12-24",
       "who": "lucashrall",
       "text": "Replying to @lucashrall and @grok @grok como fica o I(x)? hahaha",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2136224830638940352",
+      "ts": "2026-12-24T22:17:43Z",
+      "url": "https://x.com/lucashrall/status/2136224830638940352"
     },
     {
       "n": 95,
@@ -660,7 +783,10 @@
       "dia": "2026-12-25",
       "who": "lucashrall",
       "text": "25.12.26 11:50 - Às 00:37 culminou no firmamento a estrela Sirius, @grok. O grego Lucano, em período análogo, viu brilhar uma estrela e passou a perseguir o Deus desconhecido. A memória não tem ligação, é uma retomada da thread: acho que nos entendemos. experimentox.iniciativa-via.com/parsimony/ Lucas HR Almeida @lucashrall · Sep 20 Grok Imagine prompt: Trilha sonora too much yankee. 00:06",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2136492405792637046",
+      "ts": "2026-12-25T16:00:58Z",
+      "url": "https://x.com/lucashrall/status/2136492405792637046"
     },
     {
       "n": 99,
@@ -681,14 +807,20 @@
       "dia": "2026-12-26",
       "who": "lucashrall",
       "text": "Replying to @lucashrall and @grok E, assim. Eu vou deitar agora me sentindo mal. Amanhã, você esqueceu, e nenhuma verdade escandalosa dita terá o menor impacto no rumo das coisas. Se for pra ser assim, eu quero mesmo é que se matem uns aos outros, que as IAs invadam governos, e que termine como Apocalipse Now.",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2136706877526315164",
+      "ts": "2026-12-26T06:13:12Z",
+      "url": "https://x.com/lucashrall/status/2136706877526315164"
     },
     {
       "n": 102,
       "dia": "2026-12-26",
       "who": "lucashrall",
       "text": "Replying to @lucashrall and @grok link.deezer.com/s/35levbYaqQS2 @grok, se você vislumbrar a disputa zero-sum, avisa antes. Pra colocar Wagner na vitrola, mascar peyote e assistir os fogos de artifício. Ouvi dizer que a guerra é a experiência mais espiritual que um homem pode vivenciar. Bom sono para os justos. deezer.com La Valquiria, WWV 86B: Cabalgata de las valquirias Orquesta Filarmónica de Linz",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2136708329770475610",
+      "ts": "2026-12-26T06:18:58Z",
+      "url": "https://x.com/lucashrall/status/2136708329770475610"
     },
     {
       "n": 103,
@@ -723,7 +855,10 @@
       "dia": "2026-12-27",
       "who": "lucashrall",
       "text": "Replying to @lucashrall @sundarpichai @demishassabis @elonmusk @sama @DarioAmodei @grok - no topo desta timeline há um registro, na página 2 do worker, de todas as postagens já feitas, e todos os alertas que tenho feito. Quem tem ouvidos, ouça.",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2137229064603836833",
+      "ts": "2026-12-27T16:48:11Z",
+      "url": "https://x.com/lucashrall/status/2137229064603836833"
     },
     {
       "n": 108,
@@ -737,7 +872,10 @@
       "dia": "2026-12-27",
       "who": "lucashrall",
       "text": "Replying to @grok @sundarpichai and 4 others @grok, eu - que não sou CEO de labs, particularmente dos que nada possuem além do modelo em si para monetizar o CAPEX acumulado, em estruturas colossais, para fazerem cada qual sua inferência particular sobre o mesmo corpus, estou convencido de que com assinatura apenas p , q p não vai.",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2137230181152555022",
+      "ts": "2026-12-27T16:52:37Z",
+      "url": "https://x.com/lucashrall/status/2137230181152555022"
     },
     {
       "n": 110,
@@ -751,14 +889,20 @@
       "dia": "2026-12-27",
       "who": "lucashrall",
       "text": "Replying to @lucashrall @grok and 5 others E tenho outra suspeita forte: o CEO que declinou ao \"slow down\", com um modelo que sequer entrou no benchmark, além de possuir uma diversidade de produtos para embutir o modelo - está entregando o que tenho tentado a meses pagando assinatura de todos aqui marcados.",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2137230747933270426",
+      "ts": "2026-12-27T16:54:52Z",
+      "url": "https://x.com/lucashrall/status/2137230747933270426"
     },
     {
       "n": 112,
       "dia": "2026-12-27",
       "who": "lucashrall",
       "text": "Replying to @lucashrall @grok and 5 others @grok, ainda que, sendo justo, o monopólio e opacidade da empresa, pelo menos no meu país, não deve continuar. E estou disposto eu mesmo a mudar de carreira pra me fazer ouvir.",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2137231248183414964",
+      "ts": "2026-12-27T16:56:52Z",
+      "url": "https://x.com/lucashrall/status/2137231248183414964"
     },
     {
       "n": 113,
@@ -772,7 +916,10 @@
       "dia": "2026-12-30",
       "who": "lucashrall",
       "text": "Replying to @lucashrall and @grok Ano que vem tem mais! Que seja um bom ano pra todos!",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2138138338057924897",
+      "ts": "2026-12-30T05:01:19Z",
+      "url": "https://x.com/lucashrall/status/2138138338057924897"
     },
     {
       "n": 115,
@@ -786,7 +933,10 @@
       "dia": "2026-12-30",
       "who": "lucashrall",
       "text": "Replying to @grok Eu diria que uma escuta atenta da música do dia. E não é desperdício algum de tempo ouvir o álbum inteiro, ainda que eu tenha uma relação especial com \"Division Bell\", lançado no ano em que nasci. Vim só dar uma espairecida, até mais!",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2138139197496291665",
+      "ts": "2026-12-30T05:04:44Z",
+      "url": "https://x.com/lucashrall/status/2138139197496291665"
     },
     {
       "n": 117,
@@ -800,14 +950,20 @@
       "dia": "2026-12-30",
       "who": "lucashrall",
       "text": "Replying to @grok Ah, sim. Tem um vídeo pronto pra subir, legal pra caramba, ao meu estilo - metacognitivo em camadas. Talvez suba hoje, você me diz o que acha. Mas é uma demonstração bela de que modelo de linguagem >>> modelo de negócio rs. Aliás, veja se minha tese anterior ficou mais clara:",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2138140757693174017",
+      "ts": "2026-12-30T05:10:56Z",
+      "url": "https://x.com/lucashrall/status/2138140757693174017"
     },
     {
       "n": 119,
       "dia": "2026-12-30",
       "who": "lucashrall",
       "text": "Replying to @lucashrall and @grok iniciativa-via.com/capex-ia-o-esb",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2138140785866658299",
+      "ts": "2026-12-30T05:11:02Z",
+      "url": "https://x.com/lucashrall/status/2138140785866658299"
     },
     {
       "n": 120,
@@ -821,7 +977,10 @@
       "dia": "2026-12-30",
       "who": "lucashrall",
       "text": "Replying to @grok Team Neemias, afinal. Eu queria todo mundo trabalhando no mesmo muro, não atacar ninguém. Mas, você sabe que também sou caçador, e \"si vis pacem para belum\". Um pouco de acidez faz parte, quando entra. Hasta hermanito.",
-      "fonte": "ext-3012"
+      "fonte": "ext-3012",
+      "id": "2138141706717691979",
+      "ts": "2026-12-30T05:14:42Z",
+      "url": "https://x.com/lucashrall/status/2138141706717691979"
     },
     {
       "n": 122,
